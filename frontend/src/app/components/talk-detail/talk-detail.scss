@@ -1,0 +1,202 @@
+.talk-detail-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+  }
+  
+  .talk-detail-header {
+    margin-bottom: 28px;
+  }
+  
+  .back-button {
+    border: none;
+    background: transparent;
+    color: #2f4b9a;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+    margin-bottom: 22px;
+  
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  
+  .talk-title-section {
+    h1 {
+      margin: 0 0 8px;
+      color: #1f2937;
+      font-size: 30px;
+      font-weight: 800;
+    }
+  
+    p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 15px;
+    }
+  }
+  
+  .talk-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  
+  .summary-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  
+    span {
+      display: block;
+      margin-bottom: 7px;
+      color: #6b7280;
+      font-size: 12px;
+    }
+  
+    strong {
+      color: #111827;
+      font-size: 16px;
+    }
+  }
+  
+  .participants-section {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  }
+  
+  .section-header {
+    margin-bottom: 22px;
+  
+    h2 {
+      margin: 0 0 5px;
+      color: #1f2937;
+      font-size: 21px;
+      font-weight: 800;
+    }
+  
+    p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  }
+  
+  .participants-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .participant-card {
+    padding: 18px;
+    background: #f9fafb;
+    border: 1px solid #edf0f3;
+    border-radius: 12px;
+  }
+  
+  .participant-main {
+    margin-bottom: 15px;
+  
+    h3 {
+      margin: 0 0 5px;
+      color: #111827;
+      font-size: 16px;
+      font-weight: 750;
+    }
+  
+    span {
+      color: #6b7280;
+      font-size: 13px;
+    }
+  }
+  
+  .participant-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  
+  .participant-info > div {
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 11px 12px;
+  
+    span {
+      display: block;
+      margin-bottom: 4px;
+      color: #9ca3af;
+      font-size: 11px;
+    }
+  
+    strong {
+      color: #374151;
+      font-size: 13px;
+    }
+  }
+  
+  .participant-follow-up {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+  
+    span {
+      display: block;
+      margin-bottom: 5px;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  
+    p {
+      margin: 0;
+      color: #374151;
+      font-size: 13px;
+    }
+  }
+  
+  .empty-participants,
+  .loading-state,
+  .empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+    color: #6b7280;
+  }
+  
+  .empty-state {
+    background: #ffffff;
+  
+    .back-button {
+      margin-top: 15px;
+    }
+  }
+  
+  @media (max-width: 800px) {
+    .talk-detail-page {
+      padding: 20px;
+    }
+  
+    .talk-summary {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .participant-info {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 500px) {
+    .talk-summary {
+      grid-template-columns: 1fr;
+    }
+  }

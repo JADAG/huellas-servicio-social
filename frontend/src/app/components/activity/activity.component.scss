@@ -1,0 +1,773 @@
+/* =========================
+   PÁGINA
+========================= */
+
+.activity-page {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+
+/* =========================
+   TARJETA
+========================= */
+
+.activity-card {
+  overflow: hidden;
+
+  border: 1px solid rgba(36, 54, 111, 0.08);
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  box-shadow:
+    0 24px 70px rgba(36, 54, 111, 0.12);
+}
+
+
+/* =========================
+   ENCABEZADO
+========================= */
+
+.activity-header {
+  padding: 42px 48px;
+
+  background:
+    radial-gradient(
+      circle at 88% 20%,
+      rgba(255, 255, 255, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #24366f 0%,
+      #334c91 55%,
+      #5ca83a 135%
+    );
+
+  color: #ffffff;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 8px;
+
+  color: #cfe8bf;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.activity-header h1 {
+  margin: 0;
+
+  font-size: 32px;
+  font-weight: 750;
+}
+
+.activity-header p {
+  max-width: 620px;
+
+  margin: 10px 0 0;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  font-size: 15px;
+}
+
+
+/* =========================
+   FORMULARIO
+========================= */
+
+.activity-form {
+  padding: 0 48px 48px;
+}
+
+
+/* =========================
+   SECCIONES
+========================= */
+
+.form-section {
+  padding: 38px 0;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.final-section {
+  border-bottom: none;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 16px;
+
+  margin-bottom: 26px;
+}
+
+.section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: rgba(123, 191, 79, 0.14);
+
+  color: #5ca83a;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.section-heading h2 {
+  margin: 0 0 4px;
+
+  color: #24366f;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #7c8490;
+
+  font-size: 13px;
+}
+
+
+/* =========================
+   GRID
+========================= */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================
+   CAMPOS
+========================= */
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.field label {
+  color: #303641;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.form-control,
+.form-select {
+  width: 100%;
+
+  min-height: 52px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #dce2e8;
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  color: #28303a;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: #a9afb7;
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: #bdc5ce;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #7bbf4f;
+
+  box-shadow:
+    0 0 0 4px rgba(123, 191, 79, 0.14);
+
+  outline: none;
+}
+
+
+/* =========================
+   TEXTAREAS
+========================= */
+
+.description-field {
+  min-height: 120px;
+
+  resize: vertical;
+}
+
+.comments-field {
+  min-height: 130px;
+
+  resize: vertical;
+}
+
+/* =========================
+   CUPO DE PARTICIPANTES
+========================= */
+
+.participant-limit-field {
+  padding: 24px;
+
+  border: 1px solid #e4e9ee;
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(123, 191, 79, 0.045),
+      rgba(36, 54, 111, 0.025)
+    );
+}
+
+.participant-limit-field > label {
+  color: #24366f;
+
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.field-help {
+  margin: -2px 0 4px;
+
+  color: #858c95;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   OPCIONES
+========================= */
+
+.participant-limit-options {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-top: 6px;
+}
+
+.participant-option {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  border: 1px solid #dce2e8;
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.participant-option:hover {
+  border-color: #bdc5ce;
+
+  transform: translateY(-1px);
+}
+
+.participant-option.selected {
+  border-color: rgba(92, 168, 58, 0.55);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(123, 191, 79, 0.09),
+      rgba(123, 191, 79, 0.035)
+    );
+
+  box-shadow:
+    0 6px 18px rgba(92, 168, 58, 0.08);
+}
+
+
+/* =========================
+   RADIO
+========================= */
+
+.participant-option input[type='radio'] {
+  width: 18px;
+  height: 18px;
+
+  flex: 0 0 18px;
+
+  margin: 1px 0 0;
+
+  accent-color: #5ca83a;
+
+  cursor: pointer;
+}
+
+
+/* =========================
+   TEXTO DE OPCIÓN
+========================= */
+
+.participant-option-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.participant-option-content strong {
+  color: #303641;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.participant-option.selected
+.participant-option-content strong {
+  color: #24366f;
+}
+
+.participant-option-content small {
+  color: #858c95;
+
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+
+/* =========================
+   INPUT DEL LÍMITE
+========================= */
+
+.participant-limit-input {
+  margin-top: 18px;
+  padding-top: 18px;
+
+  border-top: 1px solid #e5e9ed;
+}
+
+.participant-limit-input > label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #303641;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.participant-number-wrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  max-width: 380px;
+}
+
+.participant-number-wrapper .form-control {
+  max-width: 150px;
+}
+
+.participant-number-wrapper span {
+  color: #7c8490;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.field-error {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #c84b4b;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   RESUMEN DEL CUPO
+========================= */
+
+.participant-limit-summary {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+  padding: 13px 15px;
+
+  border-radius: 11px;
+
+  background: #f7f9fb;
+
+  color: #68717d;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.participant-limit-summary strong {
+  color: #24366f;
+
+  font-weight: 700;
+}
+
+.summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  flex: 0 0 28px;
+
+  border-radius: 8px;
+
+  background: rgba(123, 191, 79, 0.13);
+
+  color: #5ca83a;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* =========================
+   ÁREA FINAL
+========================= */
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 24px;
+
+  margin-top: 12px;
+  padding: 28px;
+
+  border-radius: 16px;
+
+  background: #f7f9fb;
+}
+
+.form-actions > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.form-actions strong {
+  color: #24366f;
+
+  font-size: 15px;
+}
+
+.form-actions span {
+  color: #858c95;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+.submit-button {
+  min-width: 190px;
+
+  padding: 13px 24px;
+
+  border: none;
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7bbf4f,
+      #5ca83a
+    );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 24px rgba(92, 168, 58, 0.24);
+}
+
+.submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+/* =========================
+   BOTÓN DESHABILITADO
+========================= */
+
+.submit-button:disabled {
+  background: #c9d0d7;
+
+  color: #ffffff;
+
+  cursor: not-allowed;
+
+  opacity: 0.75;
+
+  box-shadow: none;
+}
+
+/* =========================
+   NOTIFICACIÓN DE ÉXITO
+========================= */
+
+.success-toast {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: min(420px, calc(100vw - 40px));
+  padding: 16px 18px;
+
+  border: 1px solid rgba(92, 168, 58, 0.18);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.98);
+
+  box-shadow:
+    0 18px 45px rgba(36, 54, 111, 0.16);
+
+  animation: toast-enter 0.3s ease;
+}
+
+.success-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+
+  border-radius: 50%;
+
+  background: rgba(123, 191, 79, 0.14);
+  color: #5ca83a;
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.success-toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.success-toast-content strong {
+  color: #24366f;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.success-toast-content span {
+  color: #7c8490;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================
+   ANIMACIÓN
+========================= */
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform:
+      translateX(-50%)
+      translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE DEL TOAST
+========================= */
+
+@media (max-width: 550px) {
+  .success-toast {
+    top: 76px;
+    left: 16px;
+    right: 16px;
+
+    width: auto;
+
+    transform: none;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+  .activity-page {
+    padding: 24px 14px 50px;
+  }
+
+  .activity-header {
+    padding: 32px 26px;
+  }
+
+  .activity-header h1 {
+    font-size: 26px;
+  }
+
+  .activity-form {
+    padding: 0 26px 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-full {
+    grid-column: auto;
+  }
+
+  .participant-limit-options {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 550px) {
+
+  .activity-card {
+    border-radius: 18px;
+  }
+
+  .activity-header {
+    padding: 28px 20px;
+  }
+
+  .activity-form {
+    padding: 0 20px 26px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .participant-limit-field {
+    padding: 18px;
+  }
+  
+  .participant-number-wrapper {
+    max-width: 100%;
+  }
+  
+  .participant-number-wrapper .form-control {
+    max-width: none;
+  }
+
+}

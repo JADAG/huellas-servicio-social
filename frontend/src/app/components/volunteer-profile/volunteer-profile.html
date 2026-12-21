@@ -1,0 +1,291 @@
+@if (isLoading) {
+    <div class="profile-loading">
+      <div class="loading-spinner"></div>
+      <p>Cargando tu perfil...</p>
+    </div>
+  } @else if (volunteer) {
+    <main class="profile-page">
+  
+      <section class="profile-hero">
+        <div class="profile-avatar">
+          {{ volunteer.fullName.charAt(0).toUpperCase() }}
+        </div>
+  
+        <div class="profile-hero-info">
+          <span class="profile-eyebrow">VOLUNTARIO GENERAL</span>
+  
+          <h1>{{ volunteer.fullName }}</h1>
+  
+          <p>
+            <span class="status-dot"></span>
+            Voluntario activo
+          </p>
+        </div>
+      </section>
+  
+      <section class="profile-card">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">INFORMACIÓN PERSONAL</span>
+            <h2>Mis datos</h2>
+          </div>
+        </div>
+  
+        <div class="info-grid">
+  
+          <div class="info-item">
+            <span class="info-label">Nombre completo</span>
+            <span class="info-value">
+              {{ volunteer.fullName }}
+            </span>
+          </div>
+  
+          <div class="info-item">
+            <label class="info-label" for="volunteer-email">Correo</label>
+            <input
+              id="volunteer-email"
+              type="email"
+              class="profile-input"
+              [(ngModel)]="volunteer.mail"
+              placeholder="Ingresa tu correo"
+            />
+          </div>
+          
+          <div class="info-item">
+            <label class="info-label" for="volunteer-phone">Teléfono</label>
+            <input
+              id="volunteer-phone"
+              type="tel"
+              class="profile-input"
+              [(ngModel)]="volunteer.phone"
+              placeholder="Ingresa tu teléfono"
+            />
+          </div>
+  
+          <div class="info-item">
+            <span class="info-label">Fecha de nacimiento</span>
+            <span class="info-value">
+              {{ volunteer.birthDate | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+  
+          <div class="info-item">
+            <span class="info-label">Voluntario desde</span>
+            <span class="info-value">
+              {{ volunteer.volunteerStartDate | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+  
+        </div>
+      </section>
+  
+
+      <!-- =========================
+     REDES SOCIALES
+     ========================= -->
+
+     <section class="profile-card social-card">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">CONEXIONES</span>
+            <h2>Redes sociales</h2>
+          </div>
+        </div>
+      
+        <div class="social-grid">
+          <div class="social-item">
+            <div class="social-icon">f</div>
+            <div>
+              <label class="info-label" for="facebook">Facebook</label>
+              <input
+                id="facebook"
+                type="text"
+                class="profile-input"
+                [(ngModel)]="volunteer.socialMedia.facebook"
+                placeholder="Usuario de Facebook"
+              />
+            </div>
+          </div>
+      
+          <div class="social-item">
+            <div class="social-icon">◎</div>
+            <div>
+              <label class="info-label" for="instagram">Instagram</label>
+              <input
+                id="instagram"
+                type="text"
+                class="profile-input"
+                [(ngModel)]="volunteer.socialMedia.instagram"
+                placeholder="Usuario de Instagram"
+              />
+            </div>
+          </div>
+      
+          <div class="social-item">
+            <div class="social-icon">♪</div>
+            <div>
+              <label class="info-label" for="tiktok">TikTok</label>
+              <input
+                id="tiktok"
+                type="text"
+                class="profile-input"
+                [(ngModel)]="volunteer.socialMedia.tiktok"
+                placeholder="Usuario de TikTok"
+              />
+            </div>
+          </div>
+      
+          <div class="social-item">
+            <div class="social-icon">𝕏</div>
+            <div>
+              <label class="info-label" for="x">X</label>
+              <input
+                id="x"
+                type="text"
+                class="profile-input"
+                [(ngModel)]="volunteer.socialMedia.x"
+                placeholder="Usuario de X"
+              />
+            </div>
+          </div>
+      
+          <div class="social-item">
+            <div class="social-icon">▶</div>
+            <div>
+              <label class="info-label" for="youtube">YouTube</label>
+              <input
+                id="youtube"
+                type="text"
+                class="profile-input"
+                [(ngModel)]="volunteer.socialMedia.youtube"
+                placeholder="Usuario de YouTube"
+              />
+            </div>
+          </div>
+      
+          <div class="social-item">
+            <div class="social-icon">in</div>
+            <div>
+              <label class="info-label" for="linkedin">LinkedIn</label>
+              <input
+                id="linkedin"
+                type="text"
+                class="profile-input"
+                [(ngModel)]="volunteer.socialMedia.linkedin"
+                placeholder="Usuario de LinkedIn"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-card">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">MIS ACTIVIDADES</span>
+            <h2>Participación</h2>
+          </div>
+  
+          <span class="activity-count">
+            {{ volunteer.assignedActivities.length }}
+          </span>
+        </div>
+  
+        @if (volunteer.assignedActivities.length) {
+  
+          <div class="activity-list">
+  
+            @for (
+              activity of volunteer.assignedActivities;
+              track activity.activityRef
+            ) {
+              <article class="activity-item">
+  
+                <div class="activity-icon">
+                  ✓
+                </div>
+  
+                <div class="activity-info">
+                  <h3>{{ activity.title }}</h3>
+  
+                  <span class="activity-type">
+                    {{ activity.type }}
+                  </span>
+                </div>
+  
+                <span
+                  class="activity-status"
+                  [class.status-cancelled]="
+                    activity.status === 'cancelled'
+                  "
+                >
+                  {{
+                    activity.status === 'cancelled'
+                      ? 'Cancelada'
+                      : activity.status === 'registered'
+                        ? 'Registrado'
+                        : activity.status === 'attended'
+                          ? 'Asistió'
+                          : activity.status === 'validated'
+                            ? 'Validada'
+                            : activity.status === 'absent'
+                              ? 'No asistió'
+                              : 'Pendiente'
+                  }}
+                </span>
+  
+              </article>
+            }
+  
+          </div>
+  
+        } @else {
+  
+          <div class="empty-activities">
+            <div class="empty-icon">📋</div>
+  
+            <h3>Aún no tienes actividades</h3>
+  
+            <p>
+              Cuando te registres en una actividad,
+              aparecerá aquí.
+            </p>
+          </div>
+  
+        }
+      </section>
+  
+      <section class="profile-actions">
+        <button
+          type="button"
+          class="save-button"
+          (click)="saveProfile(volunteer)"
+          [disabled]="isSaving"
+        >
+          @if (isSaving) {
+            Guardando...
+          } @else {
+            Guardar cambios
+          }
+        </button>
+      
+        @if (saveMessage) {
+          <span class="save-message">
+            {{ saveMessage }}
+          </span>
+        }
+      
+        @if (saveError) {
+          <span class="save-error">
+            {{ saveError }}
+          </span>
+        }
+      </section>
+    </main>
+
+  } @else {
+    <div class="profile-error">
+      <h2>No pudimos cargar tu perfil</h2>
+      <p>Intenta cerrar sesión e ingresar nuevamente.</p>
+    </div>
+  }

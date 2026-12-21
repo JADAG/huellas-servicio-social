@@ -1,0 +1,446 @@
+<div class="students-page">
+  <div class="students-card">
+
+    <header class="students-header">
+      <div>
+        <span class="eyebrow">Gestión de voluntarios</span>
+
+        <h1>Voluntarios</h1>
+
+        <p>
+          Consulta la información registrada de las personas que colaboran con Huellas.
+        </p>
+      </div>
+    </header>
+
+    <div class="students-content">
+
+      @if (actionMessage) {
+        <div
+          class="table-action-feedback"
+          [class.is-error]="actionMessage.includes('Error')"
+        >
+          <span>{{ actionMessage }}</span>
+        </div>
+      }
+
+      <div class="toolbar">
+
+        <div class="search-box">
+          <label for="table-filtering-search">
+            Buscar voluntario
+          </label>
+
+          <input
+            id="table-filtering-search"
+            class="form-control search-input"
+            type="text"
+            [formControl]="filter"
+            placeholder="Nombre, carrera, correo o teléfono..."
+          />
+        </div>
+
+        <div class="filter-chips">
+          <button
+            type="button"
+            class="filter-chip"
+            [class.active]="!showPendingOnly"
+            (click)="setPendingFilter(false)"
+          >
+            Todos ({{ volunteerList.length }})
+          </button>
+
+          <button
+            type="button"
+            class="filter-chip chip-pending"
+            [class.active]="showPendingOnly"
+            (click)="togglePendingFilter()"
+            title="Filtrar voluntarios que solicitan ingresar al servicio"
+          >
+            <span class="material-symbols-outlined chip-icon">how_to_reg</span>
+            <span>Solicitan ingresar</span>
+            @if (totalPendingCount > 0) {
+              <span class="chip-badge">{{ totalPendingCount }}</span>
+            }
+          </button>
+        </div>
+
+        <div class="student-count">
+          <span class="count-number">
+            {{ filteredVolunteerList.length }}
+          </span>
+
+          <span class="count-label">
+            {{
+              filteredVolunteerList.length === 1
+                ? 'voluntario'
+                : 'voluntarios'
+            }}
+          </span>
+        </div>
+
+      </div>
+
+      <div class="volunteer-groups">
+
+        <!-- =========================================
+             SERVICIO SOCIAL
+        ========================================== -->
+      
+        @if (
+          filteredVolunteerList.some(
+            volunteer =>
+              volunteer.volunteerType === 'SERVICE_SOCIAL'
+          )
+        ) {
+      
+          <section class="volunteer-group">
+      
+            <div class="volunteer-group-header">
+      
+              <div>
+                <span class="group-eyebrow">
+                  Voluntariado institucional
+                </span>
+      
+                <h2>
+                  Servicio Social
+                </h2>
+      
+                <p>
+                  Voluntarios que realizan su servicio social con Huellas.
+                </p>
+              </div>
+      
+              <div class="group-header-badges">
+                <button
+                  type="button"
+                  class="pending-chip-btn"
+                  [class.is-zero]="pendingStudentsCount === 0"
+                  [class.is-filtered]="showPendingOnly && pendingStudentsCount > 0"
+                  (click)="togglePendingFilter()"
+                  title="Filtrar solicitudes de ingreso"
+                >
+                  ⏳ {{ pendingStudentsCount }} {{ pendingStudentsCount === 1 ? 'pendiente de aceptación' : 'pendientes de aceptación' }}
+                </button>
+
+                <span class="group-count">
+                  {{
+                    filteredVolunteerList.filter(
+                      volunteer =>
+                        volunteer.volunteerType === 'SERVICE_SOCIAL'
+                    ).length
+                  }}
+                  {{
+                    filteredVolunteerList.filter(
+                      volunteer =>
+                        volunteer.volunteerType === 'SERVICE_SOCIAL'
+                    ).length === 1
+                      ? 'voluntario'
+                      : 'voluntarios'
+                  }}
+                </span>
+              </div>
+      
+            </div>
+      
+      
+            <div class="table-wrapper">
+      
+              <table class="students-table">
+      
+                <thead>
+                  <tr>
+                    <th>Nombre completo</th>
+                    <th>Carrera</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Horas por acreditar</th>
+                    <th>Horas validadas</th>
+                    <th>Periodo</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+      
+                <tbody>
+      
+                  @for (
+                    volunteer of filteredVolunteerList;
+                    track volunteer.volunteerType + '-' + volunteer.id
+                  ) {
+      
+                    @if (
+                      volunteer.volunteerType === 'SERVICE_SOCIAL'
+                    ) {
+      
+                      <tr [class.row-pending]="volunteer.accountStatus === 'pending'">
+      
+                        <td class="student-name">
+                          {{ volunteer.fullName }}
+                        </td>
+      
+                        <td>
+                          {{ volunteer.career || '—' }}
+                        </td>
+      
+                        <td>
+                          {{ volunteer.mail || 'Sin correo' }}
+                        </td>
+      
+                        <td class="phone-cell">
+                          {{ volunteer.phone }}
+                        </td>
+
+                        <td class="status-cell">
+                          @if (volunteer.accountStatus === 'pending') {
+                            <span class="badge-status badge-pending">⏳ Pendiente</span>
+                          } @else if (volunteer.accountStatus === 'rejected') {
+                            <span class="badge-status badge-rejected">✕ Rechazado</span>
+                          } @else {
+                            <span class="badge-status badge-active">✓ Activo</span>
+                          }
+                        </td>
+      
+                        <td class="hours-cell">
+                          {{ volunteer.desiredHours ?? 0 }}
+                        </td>
+      
+                        <td class="hours-cell validated">
+                          {{ volunteer.validatedHours ?? 0 }}
+                        </td>
+      
+                        <td class="period-cell">
+                          {{ volunteer.periodEnd | date }}
+                        </td>
+      
+                        <td class="actions-cell">
+      
+                          @if (volunteer.accountStatus === 'pending') {
+                            <button
+                              type="button"
+                              class="btn-arrow-action btn-arrow-accept"
+                              [disabled]="actionLoadingId === volunteer.id"
+                              (click)="acceptVolunteerItem(volunteer, $event)"
+                              title="Aceptar e ingresar estudiante"
+                              aria-label="Aceptar ingreso"
+                            >
+                              <span class="material-symbols-outlined">arrow_upward</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              class="btn-arrow-action btn-arrow-reject"
+                              [disabled]="actionLoadingId === volunteer.id"
+                              (click)="rejectVolunteerItem(volunteer, $event)"
+                              title="Rechazar solicitud de ingreso"
+                              aria-label="Rechazar solicitud"
+                            >
+                              <span class="material-symbols-outlined">close</span>
+                            </button>
+                          }
+
+                          <button
+                            type="button"
+                            class="detail-button"
+                            (click)="viewStudent(volunteer.id)"
+                          >
+                            Ver detalle
+                          </button>
+      
+                        </td>
+      
+                      </tr>
+      
+                    }
+      
+                  }
+      
+                </tbody>
+      
+              </table>
+      
+            </div>
+      
+          </section>
+      
+        }
+      
+      
+        <!-- =========================================
+             VOLUNTARIOS GENERALES
+        ========================================== -->
+      
+        @if (
+          filteredVolunteerList.some(
+            volunteer =>
+              volunteer.volunteerType === 'GENERAL'
+          )
+        ) {
+      
+          <section class="volunteer-group general-group">
+      
+            <div class="volunteer-group-header">
+      
+              <div>
+                <span class="group-eyebrow">
+                  Voluntariado independiente
+                </span>
+      
+                <h2>
+                  Voluntarios Generales
+                </h2>
+      
+                <p>
+                  Personas que colaboran con Huellas sin realizar servicio social.
+                </p>
+              </div>
+      
+              <div class="group-header-badges">
+                <button
+                  type="button"
+                  class="pending-chip-btn"
+                  [class.is-zero]="pendingGeneralCount === 0"
+                  [class.is-filtered]="showPendingOnly && pendingGeneralCount > 0"
+                  (click)="togglePendingFilter()"
+                  title="Filtrar solicitudes de ingreso"
+                >
+                  ⏳ {{ pendingGeneralCount }} {{ pendingGeneralCount === 1 ? 'pendiente de aceptación' : 'pendientes de aceptación' }}
+                </button>
+
+                <span class="group-count">
+                  {{
+                    filteredVolunteerList.filter(
+                      volunteer =>
+                        volunteer.volunteerType === 'GENERAL'
+                    ).length
+                  }}
+                  {{
+                    filteredVolunteerList.filter(
+                      volunteer =>
+                        volunteer.volunteerType === 'GENERAL'
+                    ).length === 1
+                      ? 'voluntario'
+                      : 'voluntarios'
+                  }}
+                </span>
+              </div>
+      
+            </div>
+      
+      
+            <div class="table-wrapper">
+      
+              <table class="students-table">
+      
+                <thead>
+                  <tr>
+                    <th>Nombre completo</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Inicio de voluntariado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+      
+                <tbody>
+      
+                  @for (
+                    volunteer of filteredVolunteerList;
+                    track volunteer.volunteerType + '-' + volunteer.id
+                  ) {
+      
+                    @if (
+                      volunteer.volunteerType === 'GENERAL'
+                    ) {
+      
+                      <tr [class.row-pending]="volunteer.accountStatus === 'pending'">
+      
+                        <td class="student-name">
+                          {{ volunteer.fullName }}
+                        </td>
+      
+                        <td>
+                          {{ volunteer.mail || 'Sin correo' }}
+                        </td>
+      
+                        <td class="phone-cell">
+                          {{ volunteer.phone }}
+                        </td>
+
+                        <td class="status-cell">
+                          @if (volunteer.accountStatus === 'pending') {
+                            <span class="badge-status badge-pending">⏳ Pendiente</span>
+                          } @else if (volunteer.accountStatus === 'rejected') {
+                            <span class="badge-status badge-rejected">✕ Rechazado</span>
+                          } @else {
+                            <span class="badge-status badge-active">✓ Activo</span>
+                          }
+                        </td>
+      
+                        <td class="period-cell">
+                          {{ volunteer.volunteerStartDate | date }}
+                        </td>
+      
+                        <td class="actions-cell">
+      
+                          @if (volunteer.accountStatus === 'pending') {
+                            <button
+                              type="button"
+                              class="btn-arrow-action btn-arrow-accept"
+                              [disabled]="actionLoadingId === volunteer.id"
+                              (click)="acceptVolunteerItem(volunteer, $event)"
+                              title="Aceptar e ingresar voluntario general"
+                              aria-label="Aceptar voluntario"
+                            >
+                              <span class="material-symbols-outlined">arrow_upward</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              class="btn-arrow-action btn-arrow-reject"
+                              [disabled]="actionLoadingId === volunteer.id"
+                              (click)="rejectVolunteerItem(volunteer, $event)"
+                              title="Rechazar solicitud de voluntario"
+                              aria-label="Rechazar solicitud"
+                            >
+                              <span class="material-symbols-outlined">close</span>
+                            </button>
+                          }
+
+                          <button
+                            type="button"
+                            class="detail-button"
+                            [routerLink]="[
+                              '/volunteer-detail',
+                              volunteer.id
+                            ]"
+                          >
+                            Ver detalle
+                          </button>
+      
+                        </td>
+      
+                      </tr>
+      
+                    }
+      
+                  }
+      
+                </tbody>
+      
+              </table>
+      
+            </div>
+      
+          </section>
+      
+        }
+      
+      </div>
+
+    </div>
+
+  </div>
+</div>

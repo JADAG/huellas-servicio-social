@@ -1,0 +1,511 @@
+.adoption-detail-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+  
+  /* =========================
+     LOADING / EMPTY
+  ========================= */
+  
+  .adoption-loading {
+    padding: 80px 20px;
+    text-align: center;
+    color: #6b7280;
+  }
+  
+  .empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+  
+    .empty-icon {
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+  
+    h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+  
+    p {
+      margin: 0 0 24px;
+      color: #6b7280;
+    }
+  }
+  
+  /* =========================
+     HEADER
+  ========================= */
+  
+  .detail-header {
+    margin-bottom: 28px;
+  }
+  
+  .back-button {
+    border: none;
+    background: transparent;
+    color: #4b5563;
+  
+    padding: 0;
+    margin-bottom: 20px;
+  
+    font-size: 14px;
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition: color 0.2s ease;
+  
+    &:hover {
+      color: #111827;
+    }
+  }
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+    }
+  
+    p {
+      margin: 7px 0 0;
+      color: #6b7280;
+      font-size: 15px;
+    }
+  }
+  
+  .species-badge {
+    display: inline-flex;
+    align-items: center;
+  
+    padding: 7px 13px;
+  
+    border-radius: 999px;
+  
+    background: #f3f4f6;
+    color: #4b5563;
+  
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  /* =========================
+     SECTIONS
+  ========================= */
+  
+  .detail-section {
+    margin-bottom: 22px;
+  
+    padding: 24px;
+  
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+  }
+  
+  .section-title {
+    margin-bottom: 22px;
+  
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+  }
+  
+  /* =========================
+     ANIMAL PROFILE
+  ========================= */
+  
+  .animal-profile {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+  
+  .animal-photo {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+  
+    overflow: hidden;
+    border-radius: 18px;
+  
+    background: #f3f4f6;
+  
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+  
+      object-fit: cover;
+    }
+  }
+  
+  .animal-placeholder {
+    width: 100%;
+    height: 100%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    font-size: 56px;
+    color: #9ca3af;
+  }
+  
+  .animal-information {
+    flex: 1;
+    min-width: 0;
+  
+    h3 {
+      margin: 0 0 22px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+  }
+  
+  /* =========================
+     INFORMATION GRID
+  ========================= */
+  
+  .information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  
+  .information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  
+    min-width: 0;
+  
+    span {
+      color: #9ca3af;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  
+    strong {
+      color: #374151;
+      font-size: 14px;
+      font-weight: 600;
+  
+      overflow-wrap: anywhere;
+    }
+  }
+  
+  /* =========================
+     ADOPTION PROCESS
+  ========================= */
+  
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .process-card {
+    padding: 20px;
+  
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+  
+    .information-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+  
+  .process-label {
+    display: block;
+    margin-bottom: 18px;
+  
+    color: #111827;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  
+  .comment-block {
+    margin-top: 20px;
+    padding-top: 16px;
+  
+    border-top: 1px solid #e5e7eb;
+  
+    span {
+      display: block;
+      margin-bottom: 7px;
+  
+      color: #9ca3af;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  
+    p {
+      margin: 0;
+  
+      color: #4b5563;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+  
+  /* =========================
+     DOCUMENT
+  ========================= */
+  
+  .document-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  
+    padding: 11px 16px;
+  
+    border-radius: 10px;
+  
+    background: #111827;
+    color: #fff;
+  
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  
+    &:hover {
+      background: #1f2937;
+      transform: translateY(-1px);
+    }
+  }
+  
+  .no-document {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  .complete-adoption-form {
+    margin-top: 20px;
+    padding: 20px;
+  
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    margin-bottom: 16px;
+  
+    label {
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  
+    input,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+  
+      padding: 11px 12px;
+  
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+  
+      background: #fff;
+      color: #111827;
+  
+      font-family: inherit;
+      font-size: 14px;
+  
+      outline: none;
+  
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+  
+      &:focus {
+        border-color: #9ca3af;
+        box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.06);
+      }
+    }
+  
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+  }
+  
+  .complete-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  
+    margin-top: 20px;
+  }
+  
+  .cancel-complete-button,
+  .confirm-complete-button {
+    border: none;
+    border-radius: 9px;
+  
+    padding: 10px 16px;
+  
+    font-size: 14px;
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  
+    &:active {
+      transform: translateY(0);
+    }
+  
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+  }
+  
+  .cancel-complete-button {
+    background: #f3f4f6;
+    color: #374151;
+  
+    &:hover:not(:disabled) {
+      background: #e5e7eb;
+    }
+  }
+  
+  .confirm-complete-button {
+    background: #111827;
+    color: #fff;
+  
+    &:hover:not(:disabled) {
+      background: #1f2937;
+      transform: translateY(-1px);
+    }
+  }
+  
+  .completed-badge {
+    display: inline-flex;
+    align-items: center;
+  
+    margin-top: 18px;
+    padding: 7px 12px;
+  
+    border-radius: 999px;
+  
+    background: #ecfdf5;
+    color: #047857;
+  
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .pending-message {
+    margin: 14px 0 16px;
+  
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .complete-adoption-button {
+    margin-top: 18px;
+    padding: 12px 20px;
+  
+    border: none;
+    border-radius: 10px;
+  
+    background: #111827;
+    color: #ffffff;
+  
+    font-size: 15px;
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .complete-adoption-button:hover {
+    background: #1f2937;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+  }
+  
+  .complete-adoption-button:active {
+    transform: translateY(0);
+  }
+  
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  
+  @media (max-width: 900px) {
+    .information-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 650px) {
+    .adoption-detail-page {
+      padding: 20px;
+    }
+  
+    .detail-section {
+      padding: 20px;
+    }
+  
+    .header-content {
+      align-items: flex-start;
+      flex-direction: column;
+  
+      h1 {
+        font-size: 27px;
+      }
+    }
+  
+    .animal-profile {
+      flex-direction: column;
+    }
+  
+    .animal-photo {
+      width: 100%;
+      height: 260px;
+    }
+  
+    .information-grid {
+      grid-template-columns: 1fr;
+    }
+  }

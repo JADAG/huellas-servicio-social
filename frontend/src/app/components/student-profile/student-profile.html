@@ -1,0 +1,412 @@
+<div class="profile-page">
+
+    @if (student$ | async; as student) {
+  
+      <!-- ENCABEZADO -->
+      <section class="profile-header">
+        <div class="profile-avatar">
+          {{ (student.fullName || student.mail || '?').charAt(0) }}
+        </div>
+  
+        <div>
+          <span class="profile-kicker">Mi cuenta</span>
+          <h1>{{ student.fullName || 'Estudiante' }}</h1>
+          <p>
+            {{ student.schoolMail || student.mail }}
+          </p>
+        </div>
+      </section>
+  
+      <!-- INFORMACIÓN PERSONAL -->
+      <section class="profile-card">
+  
+        <div class="section-title">
+          <span class="section-kicker">Información personal</span>
+          <h2>Mis datos</h2>
+          <p>
+            Estos son tus datos personales. Puedes actualizar los campos editables.
+          </p>
+        </div>
+  
+        <div class="profile-grid">
+  
+          <div class="profile-field">
+            <label>Nombre completo</label>
+            <input
+              type="text"
+              [value]="student.fullName"
+              disabled
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Matrícula</label>
+            <input
+              type="text"
+              [value]="student.matricula"
+              disabled
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Correo institucional</label>
+            <input
+              type="email"
+              [value]="student.schoolMail"
+              disabled
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Correo personal</label>
+            <input
+                type="email"
+                [(ngModel)]="student.mail"
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Teléfono</label>
+            <input
+                type="tel"
+                [(ngModel)]="student.phone"
+            />
+          </div>
+
+          <div class="profile-field">
+            <label>CURP</label>
+            <input
+              type="text"
+              style="text-transform: uppercase;"
+              [value]="student.curp || 'No registrado'"
+              disabled
+            />
+          </div>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- INFORMACIÓN ACADÉMICA -->
+      <section class="profile-card">
+  
+        <div class="section-title">
+          <span class="section-kicker">Información académica</span>
+          <h2>Datos escolares</h2>
+          <p>
+            Estos datos son administrados por Huellas y no pueden modificarse desde este perfil.
+          </p>
+        </div>
+  
+        <div class="profile-grid">
+  
+          <div class="profile-field">
+            <label>Escuela</label>
+            <input
+              type="text"
+              [value]="student.school"
+              disabled
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Carrera</label>
+            <input
+              type="text"
+              [value]="student.career"
+              disabled
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Periodo académico</label>
+            <input
+              type="text"
+              [value]="student.semester || '1er Semestre'"
+              disabled
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Auditor / Responsable</label>
+            <input
+              type="text"
+              [value]="student.auditorName"
+              disabled
+            />
+          </div>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- SERVICIO SOCIAL -->
+      <section class="profile-card">
+  
+        <div class="section-title">
+          <span class="section-kicker">Servicio social</span>
+          <h2>Progreso de horas</h2>
+          <p>
+            Resumen actual de tus horas de servicio social.
+          </p>
+        </div>
+  
+        <div class="hours-grid">
+  
+          <div class="hours-item">
+            <span>Horas requeridas</span>
+            <strong>{{ student.horasCubrir }} h</strong>
+          </div>
+  
+          <div class="hours-item">
+            <span>Horas acreditadas</span>
+            <strong>{{ student.horasAcreditadas }} h</strong>
+          </div>
+  
+          <div class="hours-item">
+            <span>Horas pendientes</span>
+            <strong>{{ student.horasPendientes }} h</strong>
+          </div>
+  
+        </div>
+
+        <div class="hours-grid" style="margin-top: 14px;">
+          <div class="hours-item">
+            <span>Inicio del servicio</span>
+            <strong>{{ student.periods.length ? (student.periods[0].begin | date:'mediumDate') : 'Sin registrar' }}</strong>
+          </div>
+
+          <div class="hours-item">
+            <span>Conclusión del servicio</span>
+            <strong>{{ student.periods.length ? (student.periods[0].end | date:'mediumDate') : 'Sin registrar' }}</strong>
+          </div>
+        </div>
+  
+      </section>
+  
+  
+      <!-- REDES SOCIALES -->
+      <section class="profile-card">
+  
+        <div class="section-title">
+          <span class="section-kicker">Redes sociales</span>
+          <h2>Mis redes</h2>
+          <p>
+            Puedes actualizar tus redes sociales desde aquí.
+          </p>
+        </div>
+  
+        <div class="profile-grid">
+  
+          <div class="profile-field">
+            <label>Facebook</label>
+            <input
+              type="text"
+              [(ngModel)]="student.socialMedia.facebook"
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>Instagram</label>
+            <input
+              type="text"
+              [(ngModel)]="student.socialMedia.instagram"
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>TikTok</label>
+            <input
+              type="text"
+              [(ngModel)]="student.socialMedia.tiktok"
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>X</label>
+            <input
+              type="text"
+              [(ngModel)]="student.socialMedia.x"
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>YouTube</label>
+            <input
+              type="text"
+              [(ngModel)]="student.socialMedia.youtube"
+            />
+          </div>
+  
+          <div class="profile-field">
+            <label>LinkedIn</label>
+            <input
+              type="text"
+              [(ngModel)]="student.socialMedia.linkedin"
+            />
+          </div>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- DOCUMENTOS (LIGAS URL DE NUBE + CARTAS GENERADAS POR Huellas) -->
+      <section class="profile-card">
+
+        <div class="section-title">
+          <span class="section-kicker">Documentos</span>
+          <h2>Mis documentos y enlaces de nube</h2>
+          <p>
+            Los documentos deben ser enlaces compartidos de Google Drive, OneDrive o nube institucional con acceso público o de lectura, y deben mantenerse disponibles durante todo tu periodo con Huellas.
+          </p>
+          <p style="margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 13px; font-weight: 600;">
+            💡 <strong>Tip importante:</strong> Antes de compartir un enlace, ábrelo en una <strong>pestaña de incógnito</strong> para comprobar que puede verse y descargarse sin solicitar permisos.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+
+          <!-- 1. Carta de Aceptación (Generada por script de Huellas) -->
+          <div class="profile-field">
+            <label>Carta de Aceptación y Felicitación (Emitida por Huellas)</label>
+            <p style="font-size: 12.5px; color: #475569; margin: 4px 0 10px;">
+              Documento oficial generado automáticamente por Huellas al aprobar tu expediente.
+            </p>
+            <button
+              type="button"
+              class="save-button"
+              (click)="openAcceptanceCertificate(student)"
+            >
+              📄 Ver / Descargar Carta de Aceptación
+            </button>
+          </div>
+
+          <!-- 2. Certificado de Finalización / Carta de Término (Generado por script de Huellas) -->
+          <div class="profile-field">
+            <label>Certificado de Finalización / Carta de Término (Emitida por Huellas)</label>
+            <p style="font-size: 12.5px; color: #475569; margin: 4px 0 10px;">
+              Certificado oficial generado por Huellas al concluir tus 480 horas de Servicio Social.
+            </p>
+            <button
+              type="button"
+              class="save-button"
+              (click)="openCompletionCertificate(student)"
+            >
+              🎓 Ver / Descargar Certificado de Finalización
+            </button>
+          </div>
+
+          @if (certificateError) {
+            <p role="alert" style="color: #b42318; font-weight: 600;">
+              {{ certificateError }}
+            </p>
+          }
+
+          <!-- 3. Constancia de plática (Liga URL de nube) -->
+          <div class="profile-field">
+            <label>Constancia de plática (Liga URL de Google Drive / OneDrive)</label>
+            <input
+              type="url"
+              [(ngModel)]="student.constanciaPlatica"
+              placeholder="https://drive.google.com/file/d/... o https://1drv.ms/..."
+            />
+            @if (hasDocument(student, 'constanciaPlatica')) {
+              <button
+                type="button"
+                class="save-button"
+                style="margin-top: 8px;"
+                (click)="openDocument(student.constanciaPlatica)"
+              >
+                🔗 Abrir enlace en pestaña nueva
+              </button>
+            }
+          </div>
+
+          <!-- 4. Reporte de actividades (Liga URL de nube) -->
+          <div class="profile-field">
+            <label>Reporte de actividades (Liga URL de Google Drive / OneDrive)</label>
+            <input
+              type="url"
+              [(ngModel)]="student.reporteActividades"
+              placeholder="https://drive.google.com/file/d/... o https://1drv.ms/..."
+            />
+            @if (hasDocument(student, 'reporteActividades')) {
+              <button
+                type="button"
+                class="save-button"
+                style="margin-top: 8px;"
+                (click)="openDocument(student.reporteActividades)"
+              >
+                🔗 Abrir enlace en pestaña nueva
+              </button>
+            }
+          </div>
+
+          <!-- 5. Reporte final (Liga URL de nube) -->
+          <div class="profile-field">
+            <label>Reporte final (Liga URL de Google Drive / OneDrive)</label>
+            <input
+              type="url"
+              [(ngModel)]="student.reporteFinal"
+              placeholder="https://drive.google.com/file/d/... o https://1drv.ms/..."
+            />
+            @if (hasDocument(student, 'reporteFinal')) {
+              <button
+                type="button"
+                class="save-button"
+                style="margin-top: 8px;"
+                (click)="openDocument(student.reporteFinal)"
+              >
+                🔗 Abrir enlace en pestaña nueva
+              </button>
+            }
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- GUARDAR -->
+      <section class="profile-actions">
+  
+        <button
+          type="button"
+          class="save-button"
+          (click)="saveProfile(student)"
+          [disabled]="isSaving"
+        >
+          @if (isSaving) {
+            Guardando...
+          } @else {
+            Guardar cambios
+          }
+        </button>
+  
+        @if (saveMessage) {
+          <span class="save-message">
+            {{ saveMessage }}
+          </span>
+        }
+  
+        @if (saveError) {
+          <span class="save-error">
+            {{ saveError }}
+          </span>
+        }
+  
+      </section>
+  
+  
+    } @else {
+  
+      <div class="loading-state">
+        <div class="loading-dot"></div>
+        <h3>Cargando perfil...</h3>
+      </div>
+  
+    }
+  
+  </div>

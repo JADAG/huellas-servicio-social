@@ -1,0 +1,105 @@
+doctype html
+html
+  head
+    title Students
+  body
+    h1 Students
+    h2 Status: #{status}
+    h3 Results: #{results}
+    each document in documents
+      .document
+        h4 Document ID: #{document._id}
+        p Nombre Completo: #{document.nombreCompleto}
+        p Matricula: #{document.matricula}
+        p Correo Personal: #{document.correoPersonal}
+        p Correo Institucional: #{document.correoInstitucional}
+        p Escuela: #{document.escuela}
+        p Carrera: #{document.carrera}
+        p Fecha Arranque: #{document.fechaArranque}
+        p Nombre Auditor: #{document.nombreAuditor}
+        p Telefono: #{document.telefono}
+        p Fecha Nacimiento: #{document.fechaNacimiento}
+        p Horas Cubrir: #{document.horasCubrir}
+        p Horas Acreditadas: #{document.horasAcreditadas}
+        p Horas Pendientes: #{document.horasPendientes}
+        p Carta Aceptacion: #{document.cartaAceptacion}
+        p Facebook Usuario: #{document.facebookUsuario}
+        p Instagram Usuario: #{document.instagramUsuario}
+        p Tiktok Usuario: #{document.tiktokUsuario}
+        p X Usuario: #{document.xUsuario}
+        p YouTube Usuario: #{document.youtubeUsuario}
+        p LinkedIn Usuario: #{document.linkedinUsuario}
+        p Carta Termino: #{document.cartaTermino}
+        p Constancia Platica: #{document.constanciaPlatica}
+    h1 Student Form
+      form(action="/student/new" method="POST")
+        div
+          label(for="nombreCompleto") Nombre Completo:
+          input(type="text" name="nombreCompleto" required)
+        div
+          label(for="matricula") Matricula:
+          input(type="text" name="matricula" required)
+        div
+          label(for="correoPersonal") Correo Personal:
+          input(type="email" name="correoPersonal" required)
+        div
+          label(for="correoInstitucional") Correo Institucional:
+          input(type="email" name="correoInstitucional" required)
+        div
+          label(for="escuela") Escuela:
+          input(type="text" name="escuela" required)
+        div
+          label(for="carrera") Carrera:
+          input(type="text" name="carrera" required)
+        div
+          label(for="fechaArranque") Fecha Arranque:
+          input(type="datetime-local" name="fechaArranque" required)
+        div
+          label(for="nombreAuditor") Nombre Auditor:
+          input(type="text" name="nombreAuditor" required)
+        div
+          label(for="telefono") Telefono:
+          input(type="tel" name="telefono" required)
+        div
+          label(for="fechaNacimiento") Fecha Nacimiento:
+          input(type="date" name="fechaNacimiento" required)
+        div
+          label(for="horasCubrir") Horas Cubrir:
+          input(type="number" name="horasCubrir" required)
+        div
+          label(for="horasAcreditadas") Horas Acreditadas:
+          input(type="number" name="horasAcreditadas" required)
+        div
+          label(for="horasPendientes") Horas Pendientes:
+          input(type="number" name="horasPendientes" required)
+        div
+          label(for="cartaAceptacion") Carta Aceptacion:
+          input(type="url" name="cartaAceptacion" required)
+        div
+          label(for="facebookUsuario") Facebook Usuario:
+          input(type="url" name="facebookUsuario" required)
+        div
+          label(for="instagramUsuario") Instagram Usuario:
+          input(type="url" name="instagramUsuario" required)
+        div
+          label(for="tiktokUsuario") Tiktok Usuario:
+          input(type="url" name="tiktokUsuario" required)
+        div
+          label(for="xUsuario") X Usuario:
+          input(type="url" name="xUsuario" required)
+        div
+          label(for="youtubeUsuario") YouTube Usuario:
+          input(type="url" name="youtubeUsuario" required)
+        div
+          label(for="linkedinUsuario") LinkedIn Usuario:
+          input(type="url" name="linkedinUsuario" required)
+        div
+          label(for="cartaTermino") Carta Termino:
+          input(type="url" name="cartaTermino" required)
+        div
+          label(for="constanciaPlatica") Constancia Platica:
+          input(type="url" name="constanciaPlatica" required)
+        div
+          button(type="submit") Submit
+
+

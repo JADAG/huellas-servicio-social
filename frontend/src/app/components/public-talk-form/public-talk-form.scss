@@ -1,0 +1,426 @@
+.public-talk-page {
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+    background: #f8fafc;
+  }
+  
+  .form-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  /* =========================
+     HEADER
+  ========================= */
+  
+  .form-header {
+    text-align: center;
+    margin-bottom: 36px;
+  
+    .header-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  
+      background: #eef2ff;
+      border-radius: 22px;
+  
+      font-size: 32px;
+    }
+  
+    h1 {
+      margin: 0 0 14px;
+  
+      color: #182235;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+  
+    p {
+      max-width: 680px;
+      margin: 0 auto;
+  
+      color: #63728b;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+  }
+  
+  /* =========================
+     FORM
+  ========================= */
+  
+  .talk-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .form-section {
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #dfe5ed;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.04);
+  }
+  
+  .section-header {
+    margin-bottom: 26px;
+  
+    h2 {
+      margin: 0 0 8px;
+  
+      color: #182235;
+      font-size: 23px;
+      font-weight: 750;
+    }
+  
+    p {
+      margin: 0;
+  
+      color: #718096;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  }
+  
+  /* =========================
+     FORM ROWS
+  ========================= */
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  
+    &:last-child {
+      margin-bottom: 0;
+    }
+  
+    label {
+      color: #344054;
+      font-size: 14px;
+      font-weight: 650;
+    }
+  
+    input,
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+  
+      padding: 13px 15px;
+  
+      border: 1px solid #ccd5e2;
+      border-radius: 10px;
+  
+      background: #ffffff;
+  
+      color: #263449;
+      font-family: inherit;
+      font-size: 15px;
+  
+      outline: none;
+  
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+  
+    input,
+    select {
+      min-height: 48px;
+    }
+  
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+  
+    input::placeholder,
+    textarea::placeholder {
+      color: #9aa9bd;
+    }
+  
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #4662ad;
+      box-shadow: 0 0 0 3px rgba(70, 98, 173, 0.1);
+    }
+  }
+  
+  /* =========================
+     PARTICIPANTS
+  ========================= */
+  
+  .participants-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  
+  .add-participant-button {
+    flex-shrink: 0;
+  
+    padding: 11px 17px;
+  
+    border: 1px solid #4662ad;
+    border-radius: 10px;
+  
+    background: #ffffff;
+    color: #3554a0;
+  
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  
+    &:hover {
+      background: #4662ad;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+  }
+  
+  .participant-card {
+    margin-top: 20px;
+    padding: 24px;
+  
+    background: #f8fafc;
+    border: 1px solid #e1e7ef;
+    border-radius: 16px;
+  }
+  
+  .participant-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    margin-bottom: 22px;
+  
+    h3 {
+      margin: 0;
+  
+      color: #263449;
+      font-size: 17px;
+      font-weight: 750;
+    }
+  }
+  
+  .remove-participant-button {
+    padding: 8px 12px;
+  
+    border: none;
+    border-radius: 8px;
+  
+    background: #fff1f2;
+    color: #c53b4a;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  
+    &:hover {
+      background: #ffe1e4;
+      color: #a92e3b;
+    }
+  }
+  
+  /* =========================
+     CHECKBOXES
+  ========================= */
+  
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  
+    margin-top: 16px;
+  
+    color: #4b5b72;
+    font-size: 15px;
+    font-weight: 550;
+  
+    cursor: pointer;
+  
+    input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+  
+      accent-color: #4662ad;
+  
+      cursor: pointer;
+    }
+  }
+  
+  /* =========================
+     SUBMIT
+  ========================= */
+  
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+  
+    margin-top: 4px;
+  }
+  
+  .submit-button {
+    min-width: 220px;
+    padding: 14px 24px;
+  
+    border: none;
+    border-radius: 11px;
+  
+    background: #4662ad;
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 750;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  
+    &:hover:not(:disabled) {
+      background: #38549b;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(70, 98, 173, 0.18);
+    }
+  
+    &:disabled {
+      background: #a7afbd;
+      cursor: not-allowed;
+    }
+  }
+  
+  /* =========================
+     SUCCESS
+  ========================= */
+  
+  .success-card {
+    padding: 54px 32px;
+  
+    text-align: center;
+  
+    background: #ffffff;
+    border: 1px solid #ccefdc;
+    border-radius: 20px;
+  
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.04);
+  
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 22px;
+  
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  
+      border-radius: 50%;
+  
+      background: #dcfce7;
+      color: #16a34a;
+  
+      font-size: 38px;
+      font-weight: 800;
+    }
+  
+    h2 {
+      margin: 0 0 12px;
+  
+      color: #166534;
+      font-size: 26px;
+      font-weight: 750;
+    }
+  
+    p {
+      max-width: 620px;
+      margin: 0 auto;
+  
+      color: #63728b;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+  
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  
+  @media (max-width: 700px) {
+    .public-talk-page {
+      padding: 32px 16px 60px;
+    }
+  
+    .form-header {
+      h1 {
+        font-size: 30px;
+      }
+  
+      p {
+        font-size: 15px;
+      }
+    }
+  
+    .form-section {
+      padding: 24px 20px;
+    }
+  
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  
+    .participants-header {
+      flex-direction: column;
+    }
+  
+    .add-participant-button {
+      width: 100%;
+    }
+  
+    .participant-card {
+      padding: 18px;
+    }
+  
+    .form-actions {
+      width: 100%;
+    }
+  
+    .submit-button {
+      width: 100%;
+    }
+  }

@@ -1,0 +1,276 @@
+<div class="join-request-page">
+
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Huellas</span>
+  
+        <h1>Solicitudes para formar parte</h1>
+  
+        <p>
+          Revisa las solicitudes de personas interesadas en participar
+          como voluntarios o realizar su Servicio Social con Huellas.
+        </p>
+      </div>
+  
+      <div class="request-count">
+        {{ joinRequests.length }}
+        <span>solicitudes</span>
+      </div>
+    </div>
+  
+    <div class="requests-list">
+  
+      @for (request of joinRequests; track request._id) {
+  
+        <div class="request-card">
+  
+          <div class="request-card-main">
+  
+            <div class="request-avatar">
+              {{ request.nombreCompleto.charAt(0).toUpperCase() }}
+            </div>
+  
+            <div class="request-info">
+  
+              <div class="request-name-row">
+                <h2>
+                  {{ request.nombreCompleto }}
+                </h2>
+  
+                <span
+                  class="request-type"
+                  [class.service-social]="request.applicantType === 'SERVICE_SOCIAL'"
+                >
+                  {{
+                    request.applicantType === 'SERVICE_SOCIAL'
+                      ? 'Servicio Social'
+                      : 'Voluntariado General'
+                  }}
+                </span>
+              </div>
+  
+              <div class="request-details">
+  
+                <span>
+                  ✉ {{ request.correo }}
+                </span>
+  
+                <span>
+                  ☎ {{ request.telefono }}
+                </span>
+  
+              </div>
+  
+              <div class="request-date">
+                Solicitud enviada:
+                {{ request.createdAt | date:'dd/MM/yyyy' }}
+              </div>
+  
+            </div>
+  
+          </div>
+  
+          <div class="request-card-actions">
+  
+            <span
+              class="status-badge"
+              [class.pending]="request.status === 'pending'"
+              [class.approved]="request.status === 'approved'"
+              [class.rejected]="request.status === 'rejected'"
+            >
+              {{
+                request.status === 'pending'
+                  ? 'Pendiente'
+                  : request.status === 'approved'
+                    ? 'Aprobada'
+                    : 'Rechazada'
+              }}
+            </span>
+  
+            <button
+                type="button"
+                class="review-button"
+                (click)="openRequest(request)"
+                >
+                Revisar
+                </button>
+  
+          </div>
+  
+        </div>
+  
+      }
+  
+      @if (joinRequests.length === 0) {
+  
+        <div class="empty-state">
+  
+          <div class="empty-icon">
+            ✓
+          </div>
+  
+          <h2>No hay solicitudes</h2>
+  
+          <p>
+            Actualmente no existen solicitudes para revisar.
+          </p>
+  
+        </div>
+  
+      }
+  
+    </div>
+
+    @if (selectedRequest) {
+        <div class="request-detail-overlay">
+      
+          <div class="request-detail-card">
+      
+            <div class="request-detail-header">
+      
+              <div>
+                <span class="eyebrow">Revisión de solicitud</span>
+      
+                <h2>
+                  {{ selectedRequest.nombreCompleto }}
+                </h2>
+              </div>
+      
+              <button
+                type="button"
+                class="close-detail-button"
+                (click)="selectedRequest = null"
+                aria-label="Cerrar"
+              >
+                ×
+              </button>
+      
+            </div>
+      
+            <div class="request-detail-body">
+      
+              <div class="detail-type">
+                <span
+                  class="request-type"
+                  [class.service-social]="
+                    selectedRequest.applicantType === 'SERVICE_SOCIAL'
+                  "
+                >
+                  {{
+                    selectedRequest.applicantType === 'SERVICE_SOCIAL'
+                      ? 'Servicio Social'
+                      : 'Voluntariado General'
+                  }}
+                </span>
+      
+                <span
+                  class="status-badge"
+                  [class.pending]="selectedRequest.status === 'pending'"
+                  [class.approved]="selectedRequest.status === 'approved'"
+                  [class.rejected]="selectedRequest.status === 'rejected'"
+                >
+                  {{
+                    selectedRequest.status === 'pending'
+                      ? 'Pendiente'
+                      : selectedRequest.status === 'approved'
+                        ? 'Aprobada'
+                        : 'Rechazada'
+                  }}
+                </span>
+              </div>
+      
+              <div class="detail-grid">
+      
+                <div class="detail-item">
+                  <span class="detail-label">
+                    Nombre completo
+                  </span>
+      
+                  <span class="detail-value">
+                    {{ selectedRequest.nombreCompleto }}
+                  </span>
+                </div>
+      
+                <div class="detail-item">
+                  <span class="detail-label">
+                    Correo electrónico
+                  </span>
+      
+                  <span class="detail-value">
+                    {{ selectedRequest.correo }}
+                  </span>
+                </div>
+      
+                <div class="detail-item">
+                  <span class="detail-label">
+                    Teléfono
+                  </span>
+      
+                  <span class="detail-value">
+                    {{ selectedRequest.telefono }}
+                  </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de nacimiento</span>
+                    <span class="detail-value">
+                      {{ selectedRequest.fechaNacimiento | date: 'dd/MM/yyyy' }}
+                    </span>
+                </div>
+      
+                <div class="detail-item">
+                  <span class="detail-label">
+                    Fecha de solicitud
+                  </span>
+      
+                  <span class="detail-value">
+                    {{ selectedRequest.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                  </span>
+                </div>
+      
+              </div>
+      
+            </div>
+      
+            <div class="request-detail-footer">
+
+                @if (selectedRequest.status === 'pending') {
+              
+                  <div class="decision-actions">
+              
+                    <button
+                        type="button"
+                        class="reject-button"
+                        (click)="rejectRequest(selectedRequest)"
+                        >
+                        Rechazar solicitud
+                        </button>
+              
+                    <button
+                        type="button"
+                        class="approve-button"
+                        (click)="approveRequest(selectedRequest)"
+                      >
+                        Aprobar solicitud
+                    </button>
+              
+                  </div>
+              
+                }
+              
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="selectedRequest = null"
+                >
+                  Cerrar
+                </button>
+              
+              </div>
+      
+          </div>
+      
+        </div>
+      }
+  
+  </div>

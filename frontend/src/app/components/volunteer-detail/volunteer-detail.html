@@ -1,0 +1,614 @@
+<div class="volunteer-detail-page">
+
+    @if (isLoading) {
+  
+      <div class="detail-loading">
+        Cargando información del voluntario...
+      </div>
+  
+    } @else if (errorMessage) {
+  
+      <div class="detail-error">
+        {{ errorMessage }}
+      </div>
+  
+    } @else if (volunteer) {
+  
+      <!-- VOLVER -->
+      <a
+        class="back-link"
+        routerLink="/student"
+      >
+        ← Volver a voluntarios
+      </a>
+  
+      <!-- =========================
+           HERO
+      ========================== -->
+      <section class="volunteer-hero">
+  
+        <div class="hero-main">
+  
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+            <span class="eyebrow" style="margin-bottom: 0;">
+              EXPEDIENTE DEL VOLUNTARIO
+            </span>
+            @if (volunteer.accountStatus === 'pending') {
+              <span class="status-pill pill-pending">⏳ Pendiente de Aceptación</span>
+            } @else if (volunteer.accountStatus === 'rejected') {
+              <span class="status-pill pill-rejected">✕ Rechazado</span>
+            } @else {
+              <span class="status-pill pill-active">✓ Aceptado / Activo</span>
+            }
+          </div>
+  
+          <h1>
+            {{ volunteer.fullName }}
+          </h1>
+  
+          <p>
+            {{ volunteer.mail || 'Sin correo registrado' }}
+          </p>
+  
+        </div>
+  
+        <div class="hero-badge">
+  
+          <div class="hero-avatar">
+            {{
+              volunteer.fullName
+                ? volunteer.fullName.charAt(0).toUpperCase()
+                : '?'
+            }}
+          </div>
+  
+          <div>
+            <strong>
+              Voluntario General
+            </strong>
+  
+            <span>
+              Colaborador Huellas
+            </span>
+          </div>
+  
+        </div>
+  
+      </section>
+
+      @if (statusFeedback) {
+        <div
+          class="status-feedback-alert"
+          [ngClass]="statusFeedback.startsWith('Error') ? 'alert-danger' : 'alert-success'"
+        >
+          {{ statusFeedback }}
+        </div>
+      }
+
+      <!-- BANNER DE APROBACIÓN DE VOLUNTARIO GENERAL -->
+      @if (volunteer.accountStatus === 'pending') {
+        <div class="pending-approval-banner">
+          <div class="banner-content">
+            <div class="banner-icon-box">
+              <span class="material-symbols-outlined">how_to_reg</span>
+            </div>
+            <div class="banner-texts">
+              <div class="banner-kicker">SOLICITUD DE INGRESO · VOLUNTARIADO GENERAL</div>
+              <h3>Nuevo voluntario general pendiente de aceptación</h3>
+              <p>
+                {{ volunteer.fullName }} completó su registro de voluntariado y su expediente está esperando validación de la Coordinación de Huellas. Al aceptarlo, se activará su cuenta y se emitirá su constancia de bienvenida.
+              </p>
+            </div>
+          </div>
+
+          <div class="banner-action-buttons">
+            <button
+              type="button"
+              class="btn-accept-volunteer"
+              (click)="acceptVolunteer()"
+              [disabled]="isAccepting"
+              title="Aceptar e ingresar voluntario general"
+            >
+              <span class="material-symbols-outlined">arrow_upward</span>
+              @if (isAccepting) {
+                Aceptando...
+              } @else {
+                Aceptar Voluntario
+              }
+            </button>
+
+            <button
+              type="button"
+              class="btn-reject-volunteer"
+              (click)="rejectVolunteer()"
+              [disabled]="isRejecting || isAccepting"
+              title="Rechazar solicitud de ingreso"
+            >
+              <span class="material-symbols-outlined">close</span>
+              @if (isRejecting) {
+                Rechazando...
+              } @else {
+                Rechazar
+              }
+            </button>
+          </div>
+        </div>
+      }
+  
+  
+      <!-- =========================
+           RESUMEN
+      ========================== -->
+      <section class="summary-section">
+  
+        <div class="summary-heading">
+  
+          <div>
+            <span class="section-eyebrow">
+              RESUMEN
+            </span>
+  
+            <h2>
+              Información general
+            </h2>
+          </div>
+  
+        </div>
+  
+        <div class="summary-grid">
+  
+          <article class="summary-card">
+  
+            <span>
+              ESTATUS
+            </span>
+  
+            @if (volunteer.accountStatus === 'pending') {
+              <strong class="status-pending" style="color: #b45309;">
+                ⏳ Pendiente
+              </strong>
+            } @else if (volunteer.accountStatus === 'rejected') {
+              <strong class="status-rejected" style="color: #b91c1c;">
+                ✕ Rechazado
+              </strong>
+            } @else {
+              <strong class="status-active">
+                ● Activo
+              </strong>
+            }
+  
+          </article>
+  
+  
+  
+  
+          <article class="summary-card">
+  
+            <span>
+              ACTIVIDADES
+            </span>
+  
+            <strong>
+              {{ volunteer.assignedActivities.length }}
+            </strong>
+  
+          </article>
+  
+  
+          <article class="summary-card">
+  
+            <span>
+              VOLUNTARIO DESDE
+            </span>
+  
+            <strong>
+              {{
+                volunteer.volunteerStartDate
+                  ? (volunteer.volunteerStartDate | date:'dd/MM/yyyy')
+                  : 'Sin registrar'
+              }}
+            </strong>
+  
+          </article>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- =========================
+           DATOS PERSONALES
+      ========================== -->
+      <section class="detail-section">
+  
+        <div class="section-header">
+  
+          <div>
+            <span class="section-eyebrow">
+              PERFIL
+            </span>
+  
+            <h2>
+              Información del voluntario
+            </h2>
+  
+            <p>
+              Datos registrados en el expediente.
+            </p>
+          </div>
+  
+        </div>
+  
+  
+        <div class="info-grid">
+  
+          <article class="info-card">
+  
+            <span>
+              NOMBRE COMPLETO
+            </span>
+  
+            <strong>
+              {{ volunteer.fullName }}
+            </strong>
+  
+          </article>
+  
+  
+          <article class="info-card">
+  
+            <span>
+              CORREO PERSONAL
+            </span>
+  
+            <strong>
+              {{ volunteer.mail || 'No registrado' }}
+            </strong>
+  
+          </article>
+  
+  
+          <article class="info-card">
+  
+            <span>
+              TELÉFONO
+            </span>
+  
+            <strong>
+              {{ volunteer.phone || 'No registrado' }}
+            </strong>
+  
+          </article>
+  
+  
+          <article class="info-card">
+  
+            <span>
+              FECHA DE NACIMIENTO
+            </span>
+  
+            <strong>
+              {{
+                volunteer.birthDate
+                  ? (volunteer.birthDate | date:'dd/MM/yyyy')
+                  : 'No registrada'
+              }}
+            </strong>
+  
+          </article>
+  
+  
+          <article class="info-card">
+  
+            <span>
+              INICIO DEL VOLUNTARIADO
+            </span>
+  
+            <strong>
+              {{
+                volunteer.volunteerStartDate
+                  ? (volunteer.volunteerStartDate | date:'dd/MM/yyyy')
+                  : 'N/A'
+              }}
+            </strong>
+  
+          </article>
+  
+  
+          <article class="info-card">
+            <span>
+              TIPO DE VOLUNTARIADO
+            </span>
+            <strong>
+              Voluntariado General
+            </strong>
+          </article>
+
+          <article class="info-card">
+            <span>
+              CÓMO SUPO DE Huellas
+            </span>
+            <strong>
+              {{ volunteer.howDidYouHearAboutHuellas || 'Portal Huellas' }}
+            </strong>
+          </article>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- =========================
+           REDES SOCIALES
+      ========================== -->
+      <section class="detail-section">
+  
+        <div class="section-header">
+  
+          <div>
+            <span class="section-eyebrow">
+              COMUNIDAD
+            </span>
+  
+            <h2>
+              Redes sociales
+            </h2>
+  
+            <p>
+              Redes registradas por el voluntario.
+            </p>
+          </div>
+  
+        </div>
+  
+  
+        <div class="social-grid">
+  
+          <article class="social-card">
+  
+            <div class="social-icon">
+              f
+            </div>
+  
+            <div>
+              <span>
+                FACEBOOK
+              </span>
+  
+              <strong>
+                {{ volunteer.socialMedia.facebook || 'Sin cuenta registrada' }}
+              </strong>
+            </div>
+  
+          </article>
+  
+  
+          <article class="social-card">
+  
+            <div class="social-icon">
+              ◎
+            </div>
+  
+            <div>
+              <span>
+                INSTAGRAM
+              </span>
+  
+              <strong>
+                {{ volunteer.socialMedia.instagram || 'Sin cuenta registrada' }}
+              </strong>
+            </div>
+  
+          </article>
+  
+  
+          <article class="social-card">
+  
+            <div class="social-icon">
+              ♪
+            </div>
+  
+            <div>
+              <span>
+                TIKTOK
+              </span>
+  
+              <strong>
+                {{ volunteer.socialMedia.tiktok || 'Sin cuenta registrada' }}
+              </strong>
+            </div>
+  
+          </article>
+  
+  
+          <article class="social-card">
+  
+            <div class="social-icon">
+              𝕏
+            </div>
+  
+            <div>
+              <span>
+                X
+              </span>
+  
+              <strong>
+                {{ volunteer.socialMedia.x || 'Sin cuenta registrada' }}
+              </strong>
+            </div>
+  
+          </article>
+  
+  
+          <article class="social-card">
+  
+            <div class="social-icon">
+              ▶
+            </div>
+  
+            <div>
+              <span>
+                YOUTUBE
+              </span>
+  
+              <strong>
+                {{ volunteer.socialMedia.youtube || 'Sin cuenta registrada' }}
+              </strong>
+  
+            </div>
+  
+          </article>
+  
+  
+          <article class="social-card">
+  
+            <div class="social-icon">
+              in
+            </div>
+  
+            <div>
+              <span>
+                LINKEDIN
+              </span>
+  
+              <strong>
+                {{ volunteer.socialMedia.linkedin || 'Sin cuenta registrada' }}
+              </strong>
+            </div>
+  
+          </article>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- =========================
+           VINCULACIÓN
+      ========================== -->
+      <section class="detail-section">
+  
+        <div class="section-header">
+  
+          <div>
+            <span class="section-eyebrow">
+              VINCULACIÓN
+            </span>
+  
+            <h2>
+              Relación con Huellas
+            </h2>
+  
+            <p>
+              Información relacionada con el ingreso del voluntario.
+            </p>
+          </div>
+  
+        </div>
+  
+  
+        <div class="relationship-card">
+  
+          <span>
+            ¿CÓMO SUPO DE Huellas?
+          </span>
+  
+          <strong>
+            {{
+              volunteer.howDidYouHearAboutHuellas ||
+              'Sin información registrada'
+            }}
+          </strong>
+  
+        </div>
+  
+      </section>
+  
+  
+      <!-- =========================
+           ACTIVIDADES
+      ========================== -->
+      <section class="detail-section">
+  
+        <div class="section-header">
+  
+          <div>
+            <span class="section-eyebrow">
+              PARTICIPACIÓN
+            </span>
+  
+            <h2>
+              Actividades
+            </h2>
+  
+            <p>
+              Actividades en las que este voluntario ha participado o está registrado.
+            </p>
+          </div>
+  
+          <span class="activity-count">
+            {{ volunteer.assignedActivities.length }}
+            {{
+              volunteer.assignedActivities.length === 1
+                ? 'actividad'
+                : 'actividades'
+            }}
+          </span>
+  
+        </div>
+  
+  
+        @if (volunteer.assignedActivities.length) {
+  
+          <div class="activities-list">
+  
+            @for (
+              activity of volunteer.assignedActivities;
+              track activity.activityRef
+            ) {
+  
+              <article class="activity-card">
+  
+                <div class="activity-main">
+  
+                  <strong>
+                    {{ activity.title }}
+                  </strong>
+  
+                  <span>
+                    {{ activity.type || 'Actividad Huellas' }}
+                  </span>
+  
+                </div>
+  
+                <div class="activity-status">
+                  {{ activity.status }}
+                </div>
+  
+              </article>
+  
+            }
+  
+          </div>
+  
+        } @else {
+  
+          <div class="empty-activities">
+  
+            <strong>
+              Sin actividades registradas
+            </strong>
+  
+            <span>
+              Este voluntario todavía no tiene actividades asignadas.
+            </span>
+  
+          </div>
+  
+        }
+  
+      </section>
+  
+    }
+  
+  </div>

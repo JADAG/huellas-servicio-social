@@ -1,0 +1,555 @@
+<div class="card">
+  <div class="card-header text-white text-center">
+    <h2 class="card-title">Encuesta sobre Mascotas</h2>
+    <p class="card-description">
+      Ayúdanos a conocer mejor a las mascotas de tu comunidad.
+    </p>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()">
+      <div class="survey-section-title">
+        <span class="section-number">01</span>
+        <div>
+          <h3>Sobre tus mascotas</h3>
+          <p>Cuéntanos un poco sobre las mascotas que forman parte de tu hogar.</p>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="hasPets" class="form-label"
+          ><strong>¿Tienes mascotas?</strong></label
+          >
+          <div class="form-check">
+            <div>
+              <input
+                type="radio"
+                id="hasPets-yes"
+                formControlName="hasPets"
+                value="si"
+                class="form-check-input"
+                />
+              <label for="hasPets-yes" class="form-check-label">Sí</label>
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="hasPets-no"
+                formControlName="hasPets"
+                value="no"
+                class="form-check-input"
+                />
+              <label for="hasPets-no" class="form-check-label">No</label>
+            </div>
+          </div>
+        </div>
+        @if (surveyForm.get('hasPets')?.value === 'si') {
+          <div class="mb-3">
+            <label for="petType" class="form-label"
+              ><strong>¿Qué tipo de mascota tienes?</strong></label
+              >
+              <select id="petType" formControlName="petType" class="form-select">
+                <option value="">Selecciona una opción</option>
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+                <option value="Ambos">Ambos</option>
+              </select>
+            </div>
+          }
+          @if (
+            surveyForm.get('petType')?.value !== 'none' &&
+            surveyForm.get('petType')?.value !== ''
+            ) {
+            <div
+              formArrayName="pets"
+              >
+              @for (pet of pets.controls; track pet; let i = $index) {
+                <div
+                  [formGroupName]="i"
+                  >
+                  <div class="card mt-3">
+                    <div class="card-body">
+                      <h3>Información de {{ pet.get("type")?.value | titlecase }}</h3>
+                      <div class="form-group">
+                        <label for="count"
+                          >Número de {{ pet.get("type")?.value }}s</label
+                          >
+                          <input
+                            type="number"
+                            formControlName="count"
+                            class="form-control"
+                            (change)="updatePetCount(i)"
+                            min="1"
+                            />
+                        </div>
+                        <div formArrayName="details">
+                          @for (
+                            detail of getPetDetails(i).controls; track
+                            detail; let j = $index) {
+                            <div
+                              [formGroupName]="j"
+                              >
+                              <h4>
+                                Detalles para {{ pet.get("type")?.value }} #{{ j + 1 }}
+                              </h4>
+                              <div class="form-group">
+                                <label for="identified"
+                                  >¿Tiene identificada a su mascota (collar o arnés con
+                                  placa, microchip)?</label
+                                  >
+                                  <select
+                                    formControlName="identified"
+                                    class="form-control"
+                                    required
+                                    >
+                                    <option value="">Selecciona</option>
+                                    <option value="yes">Sí</option>
+                                    <option value="no">No</option>
+                                  </select>
+                                </div>
+                                <div class="form-group">
+                                  <label for="spayedNeutered"
+                                    >¿Está esterilizado/castrado?</label
+                                    >
+                                    <select
+                                      formControlName="spayedNeutered"
+                                      class="form-control"
+                                      required
+                                      >
+                                      <option value="">Selecciona</option>
+                                      <option value="yes">Sí</option>
+                                      <option value="no">No</option>
+                                    </select>
+                                  </div>
+                                  @if (detail.get('spayedNeutered')?.value === 'no') {
+                                    <div
+                                      class="form-group"
+                                      >
+                                      <label for="reasonNotSpayedNeutered"
+                                        >Razón para no esterilizar/castrar</label
+                                        >
+                                        <input
+                                          type="text"
+                                          formControlName="reasonNotSpayedNeutered"
+                                          class="form-control"
+                                          />
+                                      </div>
+                                    }
+                                    <div class="form-group">
+                                      <label for="vaccinationUpToDate"
+                                        >¿Las vacunas están al día?</label
+                                        >
+                                        <select
+                                          formControlName="vaccinationUpToDate"
+                                          class="form-control"
+                                          required
+                                          >
+                                          <option value="">Selecciona</option>
+                                          <option value="yes">Sí</option>
+                                          <option value="no">No</option>
+                                        </select>
+                                      </div>
+                                      <div class="form-group">
+                                        <label for="dewormingFrequency"
+                                          >¿Con que frecuencia desparasitas a tu mascota?</label
+                                          >
+                                          <input
+                                            type="text"
+                                            formControlName="dewormingFrequency"
+                                            class="form-control"
+                                            required
+                                            />
+                                        </div>
+                                        <div class="form-group">
+                                          <label for="vetVisitFrequency"
+                                            >¿Con que frecuencia llevas al veterinario a tu
+                                            mascota?</label
+                                            >
+                                            <input
+                                              type="text"
+                                              formControlName="vetVisitFrequency"
+                                              class="form-control"
+                                              required
+                                              />
+                                          </div>
+                                          <div class="form-group">
+                                            <label for="foodWaterFrequency"
+                                              >¿Con que frecuencia le das de comer y beber agua a tu
+                                              mascota?</label
+                                              >
+                                              <input
+                                                type="text"
+                                                formControlName="foodWaterFrequency"
+                                                class="form-control"
+                                                required
+                                                />
+                                            </div>
+                                            <div class="form-group">
+                                              <label for="petLivingSpace"
+                                                >¿En que espacio vive tu mascota?</label
+                                                >
+                                                <input
+                                                  type="text"
+                                                  formControlName="petLivingSpace"
+                                                  class="form-control"
+                                                  required
+                                                  />
+                                              </div>
+                                              <div class="form-group">
+                                                <label for="petSpaceConditions"
+                                                  >¿Cómo son las condiciones del espacio donde vive tu
+                                                  mascota?</label
+                                                  >
+                                                  <input
+                                                    type="text"
+                                                    formControlName="petSpaceConditions"
+                                                    class="form-control"
+                                                    required
+                                                    />
+                                                </div>
+                                              </div>
+                                            }
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  }
+                                </div>
+                              }
+                              <div class="survey-section-title">
+                                <span class="section-number">02</span>
+                                <div>
+                                  <h3>Bienestar animal en tu comunidad</h3>
+                                  <p>Queremos conocer tu percepción sobre la situación de perros y gatos en tu colonia.</p>
+                                </div>
+                              </div>
+                              <div class="mb-3">
+                                <label for="interestedInAnimalWelfareTalk" class="form-label"
+                                  ><strong
+                                  >¿Le gustaría asistir a una charla gratuita de bienestar animal de
+                                  una hora?</strong
+                                  ></label
+                                  >
+                                  <div class="form-check">
+                                    <div>
+                                      <input
+                                        type="radio"
+                                        id="interestedInAnimalWelfareTalk-yes"
+                                        formControlName="interestedInAnimalWelfareTalk"
+                                        value="si"
+                                        class="form-check-input"
+                                        />
+                                      <label
+                                        for="interestedInAnimalWelfareTalk-yes"
+                                        class="form-check-label"
+                                        >Sí</label
+                                        >
+                                      </div>
+                                      <div>
+                                        <input
+                                          type="radio"
+                                          id="interestedInAnimalWelfareTalk-no"
+                                          formControlName="interestedInAnimalWelfareTalk"
+                                          value="no"
+                                          class="form-check-input"
+                                          />
+                                        <label
+                                          for="interestedInAnimalWelfareTalk-no"
+                                          class="form-check-label"
+                                          >No</label
+                                          >
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="mb-3">
+                                      <label for="livingConditionsInColony" class="form-label"
+                                        ><strong
+                                        >¿Cómo describiría las condiciones de vida de los perros y gatos en
+                                        su colonia?</strong
+                                        ></label
+                                        >
+                                        <textarea
+                                          id="livingConditionsInColony"
+                                          formControlName="livingConditionsInColony"
+                                          class="form-control"
+                                          placeholder="Describe las condiciones"
+                                        ></textarea>
+                                      </div>
+                                      <div class="mb-3">
+                                        <label for="sufficientVeterinaryFacilities" class="form-label"
+                                          ><strong
+                                          >¿Cree que hay suficientes instalaciones veterinarias para el
+                                          cuidado y tratamiento de los perros y gatos en su colonia?</strong
+                                          ></label
+                                          >
+                                          <div class="form-check">
+                                            <div>
+                                              <input
+                                                type="radio"
+                                                id="sufficientVeterinaryFacilities-yes"
+                                                formControlName="sufficientVeterinaryFacilities"
+                                                value="si"
+                                                class="form-check-input"
+                                                />
+                                              <label
+                                                for="sufficientVeterinaryFacilities-yes"
+                                                class="form-check-label"
+                                                >Sí</label
+                                                >
+                                              </div>
+                                              <div>
+                                                <input
+                                                  type="radio"
+                                                  id="sufficientVeterinaryFacilities-no"
+                                                  formControlName="sufficientVeterinaryFacilities"
+                                                  value="no"
+                                                  class="form-check-input"
+                                                  />
+                                                <label
+                                                  for="sufficientVeterinaryFacilities-no"
+                                                  class="form-check-label"
+                                                  >No</label
+                                                  >
+                                                </div>
+                                              </div>
+                                            </div>
+                                            <div class="mb-3">
+                                              <label for="petFamilyRelationship" class="form-label"
+                                                ><strong
+                                                >¿Cómo describiría la relación de las mascotas con sus familias en
+                                                su colonia?</strong
+                                                ></label
+                                                >
+                                                <textarea
+                                                  id="petFamilyRelationship"
+                                                  formControlName="petFamilyRelationship"
+                                                  class="form-control"
+                                                  placeholder="Describe la relación"
+                                                ></textarea>
+                                              </div>
+                                              <div class="mb-3">
+                                                <label for="strayPetsInColony" class="form-label"
+                                                  ><strong
+                                                  >¿Ha observado perros y gatos callejeros en su colonia?</strong
+                                                  ></label
+                                                  >
+                                                  <div class="form-check">
+                                                    <div>
+                                                      <input
+                                                        type="radio"
+                                                        id="strayPetsInColony-yes"
+                                                        formControlName="strayPetsInColony"
+                                                        value="yes"
+                                                        class="form-check-input"
+                                                        />
+                                                      <label for="strayPetsInColony-yes" class="form-check-label"
+                                                        >Sí</label
+                                                        >
+                                                      </div>
+                                                      <div>
+                                                        <input
+                                                          type="radio"
+                                                          id="strayPetsInColony-no"
+                                                          formControlName="strayPetsInColony"
+                                                          value="no"
+                                                          class="form-check-input"
+                                                          />
+                                                        <label for="strayPetsInColony-no" class="form-check-label"
+                                                          >No</label
+                                                          >
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                      <label for="strayPetHealth" class="form-label"
+                                                        ><strong
+                                                        >¿Cómo calificaría la salud general de los perros y gatos callejeros
+                                                        en su colonia?</strong
+                                                        ></label
+                                                        >
+                                                        <textarea
+                                                          id="strayPetHealth"
+                                                          formControlName="strayPetHealth"
+                                                          class="form-control"
+                                                          placeholder="Describe la salud"
+                                                        ></textarea>
+                                                      </div>
+                                                      <div class="mb-3">
+                                                        <label for="signsOfAbuseOrAbandonment" class="form-label"
+                                                          ><strong
+                                                          >¿Ha notado signos de abuso o abandono de perros y gatos en su
+                                                          colonia?</strong
+                                                          ></label
+                                                          >
+                                                          <div class="form-check">
+                                                            <div>
+                                                              <input
+                                                                type="radio"
+                                                                id="signsOfAbuseOrAbandonment-yes"
+                                                                formControlName="signsOfAbuseOrAbandonment"
+                                                                value="yes"
+                                                                class="form-check-input"
+                                                                />
+                                                              <label for="signsOfAbuseOrAbandonment-yes" class="form-check-label"
+                                                                >Sí</label
+                                                                >
+                                                              </div>
+                                                              <div>
+                                                                <input
+                                                                  type="radio"
+                                                                  id="signsOfAbuseOrAbandonment-no"
+                                                                  formControlName="signsOfAbuseOrAbandonment"
+                                                                  value="no"
+                                                                  class="form-check-input"
+                                                                  />
+                                                                <label for="signsOfAbuseOrAbandonment-no" class="form-check-label"
+                                                                  >No</label
+                                                                  >
+                                                                </div>
+                                                              </div>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                              <label for="uncontrolledReproduction" class="form-label"
+                                                                ><strong
+                                                                >¿Ha observado reproducción descontrolada de perros y gatos en su
+                                                                colonia?</strong
+                                                                ></label
+                                                                >
+                                                                <div class="form-check">
+                                                                  <div>
+                                                                    <input
+                                                                      type="radio"
+                                                                      id="uncontrolledReproduction-yes"
+                                                                      formControlName="uncontrolledReproduction"
+                                                                      value="yes"
+                                                                      class="form-check-input"
+                                                                      />
+                                                                    <label for="uncontrolledReproduction-yes" class="form-check-label"
+                                                                      >Sí</label
+                                                                      >
+                                                                    </div>
+                                                                    <div>
+                                                                      <input
+                                                                        type="radio"
+                                                                        id="uncontrolledReproduction-no"
+                                                                        formControlName="uncontrolledReproduction"
+                                                                        value="no"
+                                                                        class="form-check-input"
+                                                                        />
+                                                                      <label for="uncontrolledReproduction-no" class="form-check-label"
+                                                                        >No</label
+                                                                        >
+                                                                      </div>
+                                                                    </div>
+                                                                  </div>
+                                                                  <div class="mb-3">
+                                                                    <label for="awarenessOfSpayNeuterCampaigns" class="form-label"
+                                                                      ><strong
+                                                                      >¿Sabe de campañas de esterilización para perros y gatos en su
+                                                                      colonia?</strong
+                                                                      ></label
+                                                                      >
+                                                                      <div class="form-check">
+                                                                        <div>
+                                                                          <input
+                                                                            type="radio"
+                                                                            id="awarenessOfSpayNeuterCampaigns-yes"
+                                                                            formControlName="awarenessOfSpayNeuterCampaigns"
+                                                                            value="yes"
+                                                                            class="form-check-input"
+                                                                            />
+                                                                          <label
+                                                                            for="awarenessOfSpayNeuterCampaigns-yes"
+                                                                            class="form-check-label"
+                                                                            >Sí</label
+                                                                            >
+                                                                          </div>
+                                                                          <div>
+                                                                            <input
+                                                                              type="radio"
+                                                                              id="awarenessOfSpayNeuterCampaigns-no"
+                                                                              formControlName="awarenessOfSpayNeuterCampaigns"
+                                                                              value="no"
+                                                                              class="form-check-input"
+                                                                              />
+                                                                            <label
+                                                                              for="awarenessOfSpayNeuterCampaigns-no"
+                                                                              class="form-check-label"
+                                                                              >No</label
+                                                                              >
+                                                                            </div>
+                                                                          </div>
+                                                                        </div>
+                                                                        <div class="mb-3">
+                                                                          <label for="willingnessToContribute" class="form-label"
+                                                                            ><strong
+                                                                            >¿Estaría dispuesto a contribuir voluntariamente, en especie,
+                                                                            financieramente, y/o con tiempo a iniciativas locales de bienestar
+                                                                            animal?</strong
+                                                                            ></label
+                                                                            >
+                                                                            <div class="form-check">
+                                                                              <div>
+                                                                                <input
+                                                                                  type="radio"
+                                                                                  id="willingnessToContribute-yes"
+                                                                                  formControlName="willingnessToContribute"
+                                                                                  value="yes"
+                                                                                  class="form-check-input"
+                                                                                  />
+                                                                                <label for="willingnessToContribute-yes" class="form-check-label"
+                                                                                  >Sí</label
+                                                                                  >
+                                                                                </div>
+                                                                                <div>
+                                                                                  <input
+                                                                                    type="radio"
+                                                                                    id="willingnessToContribute-no"
+                                                                                    formControlName="willingnessToContribute"
+                                                                                    value="no"
+                                                                                    class="form-check-input"
+                                                                                    />
+                                                                                  <label for="willingnessToContribute-no" class="form-check-label"
+                                                                                    >No</label
+                                                                                    >
+                                                                                  </div>
+                                                                                </div>
+                                                                              </div>
+                                                                              <div class="survey-section-title">
+                                                                                <span class="section-number">03</span>
+                                                                                <div>
+                                                                                  <h3>Contacto y comentarios</h3>
+                                                                                  <p>Por último, puedes dejarnos información adicional o un medio de contacto.</p>
+                                                                                </div>
+                                                                              </div>
+                                                                              <div class="mb-3">
+                                                                                <label for="generalComments" class="form-label"
+                                                                                  ><strong
+                                                                                  >Comentarios generales. Si está interesado en recibir más
+                                                                                  información, incluya su número de teléfono para contacto:</strong
+                                                                                  ></label
+                                                                                  >
+                                                                                  <textarea
+                                                                                    id="generalComments"
+                                                                                    formControlName="generalComments"
+                                                                                    class="form-control"
+                                                                                    placeholder="Escriba aquí su número de teléfono"
+                                                                                  ></textarea>
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                  <label for="mail" class="form-label"
+                                                                                    ><strong>Ingresa tu mail:</strong></label
+                                                                                    >
+                                                                                    <textarea
+                                                                                      id="mail"
+                                                                                      name="mail"
+                                                                                      class="form-control"
+                                                                                      placeholder="Escriba aquí su mail"
+                                                                                    ></textarea>
+                                                                                  </div>
+                                                                                  <div class="d-grid gap-2">
+                                                                                    <button type="submit" class="btn btn-primary">
+                                                                                      <strong>Enviar</strong>
+                                                                                    </button>
+                                                                                  </div>
+                                                                                </form>
+                                                                              </div>
+                                                                            </div>

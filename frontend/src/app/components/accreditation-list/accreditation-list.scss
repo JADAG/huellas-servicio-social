@@ -1,0 +1,776 @@
+.accreditation-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+  
+  /* =========================
+     ENCABEZADO
+  ========================= */
+  
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1.75rem 2rem;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+  
+    p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+  }
+  
+  .total-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
+    background: #eef2ff;
+    color: #263b7a;
+    font-size: 1.5rem;
+    font-weight: 700;
+  
+    span {
+      margin-top: 0.15rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #667085;
+    }
+  }
+  
+  /* =========================
+     LISTA
+  ========================= */
+  
+  .accreditation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* =========================
+   TARJETA
+========================= */
+
+.accreditation-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  
+    padding: 1.75rem 2rem;
+  
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+  
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  
+    &:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    }
+  }
+  
+  /* =========================
+     ENCABEZADO ACREDITACIÓN
+  ========================= */
+  
+  .accreditation-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  
+  .accreditation-type {
+    display: block;
+  
+    margin-bottom: 0.35rem;
+  
+    color: #4a9d38;
+  
+    font-size: 0.85rem;
+    font-weight: 700;
+  
+    letter-spacing: 0.03em;
+  }
+  
+  .accreditation-header h2 {
+    margin: 0;
+  
+    color: #1f2937;
+  
+    font-size: 1.65rem;
+    font-weight: 700;
+  }
+  
+  /* =========================
+     ESTUDIANTE
+  ========================= */
+  
+  .student-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  
+    padding: 1rem 0;
+  
+    border-top: 1px solid #eef0f3;
+    border-bottom: 1px solid #eef0f3;
+  }
+  
+  .student-avatar {
+    flex-shrink: 0;
+  
+    width: 48px;
+    height: 48px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 50%;
+  
+    background: #eef2ff;
+    color: #263b7a;
+  
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  
+  .student-info h3 {
+    margin: 0 0 0.25rem;
+  
+    color: #1f2937;
+  
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  
+  .student-info p {
+    margin: 0;
+  
+    color: #6b7280;
+  
+    font-size: 0.82rem;
+  }
+  
+  /* =========================
+     HORAS
+  ========================= */
+  
+  .hours-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  
+  .hours-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  
+    padding: 1rem 1.15rem;
+  
+    border-radius: 14px;
+  
+    span {
+      color: #667085;
+  
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+  
+    strong {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+  }
+  
+  .hours-card.accredited {
+    background: #eef9eb;
+  
+    strong {
+      color: #4a9d38;
+    }
+  }
+  
+  .hours-card.performed {
+    background: #f4f6f8;
+  
+    strong {
+      color: #344054;
+    }
+  }
+  
+  /* =========================
+     DETALLES
+  ========================= */
+  
+  .details-button {
+    align-self: flex-start;
+  
+    padding: 0.7rem 1rem;
+  
+    border: 1px solid #d0d5dd;
+    border-radius: 12px;
+  
+    background: #ffffff;
+    color: #475467;
+  
+    font-size: 0.9rem;
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  
+    &:hover {
+      background: #f8fafc;
+      border-color: #98a2b3;
+      color: #1f2937;
+    }
+  }
+  
+  .accreditation-details {
+    padding: 1rem 1.15rem;
+  
+    background: #f8fafc;
+  
+    border: 1px solid #eaecf0;
+    border-radius: 14px;
+  
+    p {
+      margin: 0 0 0.55rem;
+  
+      color: #475467;
+  
+      font-size: 0.9rem;
+      line-height: 1.5;
+  
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  
+    strong {
+      color: #344054;
+    }
+  }
+  
+  /* =========================
+     ACCIONES
+  ========================= */
+  
+  .accreditation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  
+    padding-top: 1rem;
+  
+    border-top: 1px solid #eef0f3;
+  }
+  
+  .accreditation-actions button {
+    padding: 0.75rem 1.1rem;
+  
+    border-radius: 10px;
+  
+    font-size: 0.88rem;
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      opacity 0.15s ease;
+  
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+  
+  .approve-button {
+    border: 1px solid #4a9d38;
+  
+    background: #4a9d38;
+    color: #ffffff;
+  
+    box-shadow: 0 3px 8px rgba(74, 157, 56, 0.18);
+  }
+  
+  .reject-button {
+    border: 1px solid #f0b5b0;
+  
+    background: #fff6f5;
+    color: #b42318;
+  }
+  
+  .manual-hours-button {
+    border: 1px solid #d0d5dd;
+  
+    background: #ffffff;
+    color: #344054;
+  }
+  
+  /* =========================
+     ESTATUS
+  ========================= */
+  
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: fit-content;
+  
+    padding: 0.4rem 0.75rem;
+  
+    border-radius: 999px;
+  
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+  }
+  
+  .status-approved {
+    background: #ecfdf3;
+    color: #027a48 !important;
+  }
+  
+  .status-pending {
+    background: #fffaeb;
+    color: #b54708 !important;
+  }
+  
+  .status-rejected {
+    background: #fef3f2;
+    color: #b42318 !important;
+  }
+  
+  /* =========================
+     LOADING / VACÍO
+  ========================= */
+  
+  .loading-state,
+  .empty-state {
+    padding: 3rem 2rem;
+  
+    text-align: center;
+  
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+  
+    color: #667085;
+  }
+  
+  .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .empty-state h2 {
+    margin: 0 0 0.5rem;
+    color: #344054;
+  }
+  
+  .empty-state p {
+    margin: 0;
+  }
+  
+  /* =========================
+   MODAL DE HORAS MANUALES
+========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 1.5rem;
+  
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+  }
+  
+  .manual-hours-modal {
+    width: min(520px, 100%);
+  
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+  
+    padding: 2rem;
+  
+    box-shadow:
+      0 24px 60px rgba(15, 23, 42, 0.18),
+      0 8px 20px rgba(15, 23, 42, 0.08);
+  
+    animation: modalAppear 0.2s ease-out;
+  }
+  
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  
+    margin-bottom: 1.5rem;
+  
+    h2 {
+      margin: 0.25rem 0 0.4rem;
+  
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+  
+    p {
+      margin: 0;
+  
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #667085;
+    }
+  }
+  
+  .modal-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  
+    color: #4a9f38;
+  }
+  
+  .modal-close-button {
+    flex-shrink: 0;
+  
+    width: 36px;
+    height: 36px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border: none;
+    border-radius: 50%;
+  
+    background: #f3f4f6;
+    color: #475467;
+  
+    font-size: 1.4rem;
+    line-height: 1;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  
+    &:hover {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+  }
+  
+  /* =========================
+     ESTUDIANTE
+  ========================= */
+  
+  .modal-student {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  
+    padding: 1rem;
+  
+    margin-bottom: 1.5rem;
+  
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+  }
+  
+  .modal-student-avatar {
+    flex-shrink: 0;
+  
+    width: 48px;
+    height: 48px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 50%;
+  
+    background: #eef2ff;
+    color: #263b7a;
+  
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  
+  .modal-student div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  
+    strong {
+      font-size: 0.98rem;
+      color: #1f2937;
+    }
+  
+    span {
+      font-size: 0.82rem;
+      color: #667085;
+    }
+  }
+  
+  /* =========================
+     CAMPO DE HORAS
+  ========================= */
+  
+  .manual-hours-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  
+    margin-bottom: 1.75rem;
+  
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #344054;
+    }
+  
+    input {
+      width: 100%;
+      box-sizing: border-box;
+  
+      padding: 0.85rem 1rem;
+  
+      border: 1px solid #d0d5dd;
+      border-radius: 12px;
+  
+      background: #ffffff;
+  
+      font-size: 1rem;
+      color: #1f2937;
+  
+      outline: none;
+  
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+  
+      &:focus {
+        border-color: #4a9f38;
+        box-shadow: 0 0 0 3px rgba(74, 159, 56, 0.12);
+      }
+    }
+  
+    small {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: #98a2b3;
+    }
+  }
+  
+  /* =========================
+     BOTONES
+  ========================= */
+  
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  
+    padding-top: 1.25rem;
+  
+    border-top: 1px solid #eaecf0;
+  }
+  
+  .modal-cancel-button,
+  .modal-confirm-button {
+    min-height: 44px;
+  
+    padding: 0.7rem 1.15rem;
+  
+    border-radius: 11px;
+  
+    font-size: 0.88rem;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .modal-cancel-button {
+    background: #ffffff;
+    border: 1px solid #d0d5dd;
+    color: #475467;
+  
+    &:hover {
+      background: #f9fafb;
+    }
+  }
+  
+  .modal-confirm-button {
+    border: 1px solid #4a9f38;
+  
+    background: #4a9f38;
+    color: #ffffff;
+  
+    &:hover:not(:disabled) {
+      background: #3f8f30;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(74, 159, 56, 0.2);
+    }
+  
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .success-message {
+    margin-bottom: 1.25rem;
+    padding: 0.9rem 1.15rem;
+  
+    border: 1px solid #b7dfad;
+    border-radius: 12px;
+  
+    background: #f0f9ed;
+    color: #367d2a;
+  
+    font-size: 0.9rem;
+    font-weight: 600;
+  
+    animation: successMessageAppear 0.2s ease-out;
+  }
+  
+  @keyframes successMessageAppear {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* =========================
+     ANIMACIÓN
+  ========================= */
+  
+  @keyframes modalAppear {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  
+  @media (max-width: 600px) {
+    .modal-overlay {
+      padding: 1rem;
+    }
+  
+    .manual-hours-modal {
+      padding: 1.5rem;
+      border-radius: 18px;
+    }
+  
+    .modal-actions {
+      flex-direction: column-reverse;
+  
+      button {
+        width: 100%;
+      }
+    }
+  }
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  
+  @media (max-width: 1000px) {
+    .accreditation-card {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  
+    .accreditation-info {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .accreditation-page {
+      padding: 1.5rem 1rem 3rem;
+    }
+  
+    .page-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .total-badge {
+      align-self: stretch;
+    }
+  
+    .accreditation-info {
+      grid-template-columns: 1fr;
+    }
+  }

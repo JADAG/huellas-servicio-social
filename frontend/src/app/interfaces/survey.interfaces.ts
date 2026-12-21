@@ -1,0 +1,44 @@
+export type ColumnKeys<T> = (keyof T)[];
+
+export interface Survey {
+  id: string;
+  associatedStudentID?: string;
+  timestamp_registro: Date;
+  correo: string;
+  compromiso: boolean;
+  estudiante: string;
+  municipio: string;
+  delegacion: string;
+  colonia: string;
+  tiene_mascotas: boolean;
+  tipos_mascotas: string;
+  cuantos_perros: number;
+  cuantos_gatos: number;
+  cuantos_otros: number;
+  mascota_identificada: string;
+  mascota_esterilizada: string;
+  vacunacion: string;
+  frecuencia_desparasitacion: string;
+  frecuencia_veterinario: string;
+  frecuencia_alimento: string;
+  espacio_vivienda: string;
+  condiciones_espacio: string;
+  interes_esterilizacion: boolean;
+  interes_platica: string;
+  condiciones_colonia: string;
+  instalaciones_suficientes: boolean;
+  relacion_mascota_familia_colonia: string;
+  animales_callejeros: boolean;
+  salud_callejeros: string;
+  maltrato_callejeros: string;
+  reproduccion_descontrolada: boolean;
+  campanas_esterilizacion_colonia: boolean;
+  contribucion_voluntaria: string;
+  comentarios_generales: string;
+  telefono_contacto: string;
+  comentario_maltrato: string;
+  comentario_esterilizacion: string;
+  quiere_mascota: boolean;
+  vacunacion_informes: boolean;
+  vacunacion_completa: boolean;
+}

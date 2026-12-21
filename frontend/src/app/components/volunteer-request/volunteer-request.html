@@ -1,0 +1,177 @@
+<div class="volunteer-request-page">
+    <div class="volunteer-request-card">
+  
+      @if (!submitted) {
+        <div class="volunteer-request-header">
+          <span class="eyebrow">Huellas</span>
+  
+          <h1>Quiero ser voluntario</h1>
+  
+          <p>
+            Completa tus datos para solicitar formar parte de los
+            voluntarios de Huellas.
+          </p>
+        </div>
+  
+        <form
+          class="volunteer-request-form"
+          (ngSubmit)="submitRequest()"
+        >
+          <div class="form-group">
+            <label for="nombreCompleto">
+              Nombre completo
+            </label>
+  
+            <input
+              id="nombreCompleto"
+              name="nombreCompleto"
+              type="text"
+              placeholder="Escribe tu nombre completo"
+              [(ngModel)]="nombreCompleto"
+            />
+          </div>
+  
+          <div class="form-group">
+            <label for="correo">
+              Correo electrónico
+            </label>
+  
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              placeholder="ejemplo@correo.com"
+              [(ngModel)]="correo"
+            />
+          </div>
+  
+          <div class="form-group">
+            <label for="telefono">
+              Teléfono
+            </label>
+  
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              placeholder="Número de teléfono"
+              [(ngModel)]="telefono"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="fechaNacimiento">
+              Fecha de nacimiento
+            </label>
+          
+            <input
+              id="fechaNacimiento"
+              name="fechaNacimiento"
+              type="date"
+              [(ngModel)]="fechaNacimiento"
+            />
+          </div>
+  
+          <div class="form-group">
+            <label>
+              ¿Qué tipo de voluntariado buscas?
+            </label>
+  
+            <div class="volunteer-type-options">
+  
+              <label class="type-option">
+                <input
+                  type="radio"
+                  name="applicantType"
+                  value="GENERAL"
+                  [(ngModel)]="applicantType"
+                />
+  
+                <span>
+                  <strong>Voluntariado general</strong>
+  
+                  <small>
+                    Quiero participar en actividades de Huellas como
+                    voluntario.
+                  </small>
+                </span>
+              </label>
+  
+              <label class="type-option">
+                <input
+                  type="radio"
+                  name="applicantType"
+                  value="SERVICE_SOCIAL"
+                  [(ngModel)]="applicantType"
+                />
+  
+                <span>
+                  <strong>Servicio Social</strong>
+  
+                  <small>
+                    Quiero realizar mi Servicio Social con Huellas.
+                  </small>
+                </span>
+              </label>
+  
+            </div>
+          </div>
+  
+          @if (errorMessage) {
+            <div class="error-message">
+              {{ errorMessage }}
+            </div>
+          }
+  
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="isSubmitting"
+          >
+            {{ isSubmitting ? 'Enviando...' : 'Enviar solicitud' }}
+          </button>
+        </form>
+  
+        <div class="volunteer-request-footer">
+          <p>
+            Tu solicitud será revisada por Huellas antes de activar tu
+            acceso.
+          </p>
+        </div>
+      }
+  
+      @if (submitted) {
+        <div class="success-state">
+  
+          <div class="success-icon">
+            ✓
+          </div>
+  
+          <span class="eyebrow">Solicitud recibida</span>
+  
+          <h1>¡Gracias por tu interés!</h1>
+  
+          <p>
+            Tu solicitud para formar parte de Huellas fue enviada
+            correctamente.
+          </p>
+  
+          <p>
+            Nuestro equipo revisará tus datos y, si tu solicitud es
+            aprobada, recibirás las indicaciones para activar tu cuenta.
+          </p>
+  
+          <div class="success-note">
+            <strong>¿Qué sigue?</strong>
+  
+            <span>
+              Espera la validación de Huellas. No necesitas crear una cuenta
+              todavía.
+            </span>
+          </div>
+  
+        </div>
+      }
+  
+    </div>
+  </div>

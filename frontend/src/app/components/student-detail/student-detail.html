@@ -1,0 +1,3015 @@
+<div class="student-detail-page">
+
+    @if (isLoading) {
+  
+      <div class="detail-loading">
+        Cargando expediente del estudiante...
+      </div>
+  
+    } @else {
+  
+      @if (student) {
+  
+        <a
+          class="back-link"
+          routerLink="/student"
+        >
+          ← Volver a estudiantes
+        </a>
+  
+  
+        <!-- =========================================
+             HERO
+        ========================================== -->
+  
+        <section class="student-hero">
+  
+          <div class="hero-main">
+  
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+              <span class="eyebrow" style="margin-bottom: 0;">
+                Expediente del estudiante
+              </span>
+              @if (student.accountStatus === 'pending') {
+                <span class="status-pill pill-pending">⏳ Pendiente de Aceptación</span>
+              } @else if (student.accountStatus === 'rejected') {
+                <span class="status-pill pill-rejected">✕ Rechazado</span>
+              } @else {
+                <span class="status-pill pill-active">✓ Aceptado / Activo</span>
+              }
+            </div>
+  
+            <h1>
+              {{ student.fullName || 'Estudiante' }}
+            </h1>
+  
+            <p>
+              {{ student.schoolMail || student.mail }}
+            </p>
+  
+          </div>
+  
+  
+          <div class="hero-badge">
+  
+            <div class="hero-avatar">
+              {{
+                (student.fullName || student.mail || '?')
+                  .charAt(0)
+                  .toUpperCase()
+              }}
+            </div>
+  
+            <div>
+  
+              <strong>
+                {{ student.career || 'Sin carrera' }}
+              </strong>
+  
+              <span>
+                {{ student.school || 'Sin escuela registrada' }}
+              </span>
+  
+            </div>
+  
+          </div>
+  
+        </section>
+
+        @if (statusFeedback) {
+          <div
+            class="status-feedback-alert"
+            [ngClass]="statusFeedback.startsWith('Error') ? 'alert-danger' : 'alert-success'"
+          >
+            {{ statusFeedback }}
+          </div>
+        }
+
+        <!-- BANNER DE APROBACIÓN DE NUEVO EXPEDIENTE -->
+        @if (student.accountStatus === 'pending') {
+          <div class="pending-approval-banner">
+            <div class="banner-content">
+              <div class="banner-icon-box">
+                <span class="material-symbols-outlined">how_to_reg</span>
+              </div>
+              <div class="banner-texts">
+                <div class="banner-kicker">SOLICITUD DE INGRESO · SERVICIO SOCIAL</div>
+                <h3>Nuevo estudiante pendiente de aceptación</h3>
+                <p>
+                  {{ student.fullName }} completó su registro de 4 fases y su expediente está esperando validación de la Coordinación de Huellas. Al aceptarlo, se activará su cuenta, se emitirá su <strong>Carta de Aceptación oficial con folio institucional</strong> y se enviará por correo.
+                </p>
+              </div>
+            </div>
+
+            <div class="banner-action-buttons">
+              <button
+                type="button"
+                class="btn-accept-student"
+                (click)="acceptStudent(student.id)"
+                [disabled]="isAccepting"
+                title="Aceptar e ingresar estudiante"
+              >
+                <span class="material-symbols-outlined">arrow_upward</span>
+                @if (isAccepting) {
+                  Aceptando estudiante...
+                } @else {
+                  Aceptar Estudiante y Emitir Carta
+                }
+              </button>
+
+              <button
+                type="button"
+                class="btn-reject-student"
+                (click)="rejectStudent(student.id)"
+                [disabled]="isRejecting || isAccepting"
+                title="Rechazar solicitud de ingreso"
+              >
+                <span class="material-symbols-outlined">close</span>
+                @if (isRejecting) {
+                  Rechazando...
+                } @else {
+                  Rechazar
+                }
+              </button>
+            </div>
+          </div>
+        }
+  
+  
+        <!-- =========================================
+             RESUMEN
+        ========================================== -->
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Servicio social</span>
+            <h2>Resumen</h2>
+          </div>
+        
+          <button
+            type="button"
+            class="new-accreditation-button"
+            (click)="openAccreditationModal()"
+          >
+            + Nueva acreditación
+          </button>
+        </div>
+  
+        <section class="summary-grid">
+  
+          <article class="summary-card">
+  
+            <span>
+              Horas requeridas
+            </span>
+  
+            <strong>
+              {{ student.horasCubrir }}
+            </strong>
+  
+            <small>
+              Total del periodo actual
+            </small>
+  
+          </article>
+  
+  
+          <article class="summary-card">
+  
+            <span>
+              Horas acreditadas
+            </span>
+  
+            <strong>
+              {{ student.horasAcreditadas }}
+            </strong>
+  
+            <small>
+              Progreso validado
+            </small>
+  
+          </article>
+  
+  
+          <article class="summary-card">
+  
+            <span>
+              Horas pendientes
+            </span>
+  
+            <strong>
+              {{ student.horasPendientes }}
+            </strong>
+  
+            <small>
+              Restantes por acreditar
+            </small>
+  
+          </article>
+  
+  
+          <article class="summary-card">
+  
+            <span>
+              Actividades
+            </span>
+  
+            <strong>
+              {{ student.assignedActivities.length }}
+            </strong>
+  
+            <small>
+              Registros totales
+            </small>
+  
+          </article>
+  
+        </section>
+  
+  
+       <!-- =========================================
+     INFORMACIÓN PERSONAL
+========================================== -->
+
+<section class="detail-card">
+
+    <div class="section-title">
+  
+      <div>
+  
+        <span class="section-kicker">
+          Perfil
+        </span>
+  
+        <h2>
+          Información del estudiante
+        </h2>
+  
+        <p>
+          Datos registrados en el expediente.
+        </p>
+  
+      </div>
+  
+  
+      <div class="profile-actions">
+  
+        @if (!isEditing) {
+  
+          <button
+            type="button"
+            class="profile-edit-button"
+            (click)="startEdit()"
+          >
+            Editar información
+          </button>
+  
+        } @else {
+  
+          <button
+            type="button"
+            class="profile-cancel-button"
+            [disabled]="isSaving"
+            (click)="cancelEdit()"
+          >
+            Cancelar
+          </button>
+  
+          <button
+            type="button"
+            class="profile-save-button"
+            [disabled]="isSaving"
+            (click)="saveStudent()"
+          >
+            @if (isSaving) {
+              Guardando...
+            } @else {
+              Guardar cambios
+            }
+          </button>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  
+    @if (profileError) {
+  
+      <div class="profile-message profile-message-error">
+        {{ profileError }}
+      </div>
+  
+    }
+  
+  
+    @if (profileSuccess) {
+  
+      <div class="profile-message profile-message-success">
+        {{ profileSuccess }}
+      </div>
+  
+    }
+  
+  
+    @if (!isEditing) {
+  
+      <!-- =========================
+           MODO LECTURA
+      ========================== -->
+  
+      <div class="info-grid">
+  
+        <div class="info-item">
+  
+          <span>
+            Nombre completo
+          </span>
+  
+          <strong>
+            {{ student.fullName || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Matrícula
+          </span>
+  
+          <strong>
+            {{ student.matricula || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Correo personal
+          </span>
+  
+          <strong>
+            {{ student.mail || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Correo institucional
+          </span>
+  
+          <strong>
+            {{ student.schoolMail || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Teléfono
+          </span>
+  
+          <strong>
+            {{ student.phone || 'N/A' }}
+          </strong>
+  
+        </div>
+
+        <div class="info-item">
+          <span>
+            Cómo supiste de Huellas
+          </span>
+        
+          <strong>
+            {{ student.comoSupisteDeHuellas || 'N/A' }}
+          </strong>
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Escuela
+          </span>
+  
+          <strong>
+            {{ student.school || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Carrera
+          </span>
+  
+          <strong>
+            {{ student.career || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+          <span>
+            CURP
+          </span>
+          <strong style="text-transform: uppercase;">
+            {{ student.curp || 'N/A' }}
+          </strong>
+        </div>
+
+        <div class="info-item">
+          <span>
+            Periodo / Avance académico
+          </span>
+          <strong>
+            {{ student.semester || 'N/A' }}
+          </strong>
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Auditor
+          </span>
+  
+          <strong>
+            {{ student.auditorName || 'N/A' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Fecha de nacimiento
+          </span>
+  
+          <strong>
+            {{ student.birthDate | date:'mediumDate' }}
+          </strong>
+  
+        </div>
+  
+  
+        <div class="info-item">
+          <span>
+            Fecha de inicio del servicio social
+          </span>
+          <strong>
+            {{
+              student.periods?.length
+                ? (student.periods[0].begin | date:'mediumDate')
+                : 'N/A'
+            }}
+          </strong>
+          <span style="font-size: 11px; color: #64748b; margin-top: 2px; display: block; font-weight: 500;">
+            Inicio formal en Huellas (no el inicio de tu carrera)
+          </span>
+        </div>
+
+        <div class="info-item">
+          <span>
+            Fecha de conclusión del servicio social
+          </span>
+          <strong>
+            {{
+              student.periods?.length
+                ? (student.periods[0].end | date:'mediumDate')
+                : 'N/A'
+            }}
+          </strong>
+          <span style="font-size: 11px; color: #64748b; margin-top: 2px; display: block; font-weight: 500;">
+            Límite para acreditar horas (no el fin de tu carrera)
+          </span>
+        </div>
+  
+  
+        <div class="info-item">
+  
+          <span>
+            Horas requeridas
+          </span>
+  
+          <strong>
+            {{
+              student.periods?.length
+                ? student.periods[0].desiredHours
+                : 0
+            }}
+          </strong>
+  
+        </div>
+
+        <div class="info-item">
+
+          <span>
+            Facebook
+          </span>
+
+          <strong>
+            {{ student.socialMedia.facebook || 'N/A' }}
+          </strong>
+
+        </div>
+
+
+        <div class="info-item">
+
+          <span>
+            Instagram
+          </span>
+
+          <strong>
+            {{ student.socialMedia.instagram || 'N/A' }}
+          </strong>
+
+        </div>
+
+
+        <div class="info-item">
+
+          <span>
+            TikTok
+          </span>
+
+          <strong>
+            {{ student.socialMedia.tiktok || 'N/A' }}
+          </strong>
+
+        </div>
+
+
+        <div class="info-item">
+
+          <span>
+            X
+          </span>
+
+          <strong>
+            {{ student.socialMedia.x || 'N/A' }}
+          </strong>
+
+        </div>
+
+
+        <div class="info-item">
+
+          <span>
+            YouTube
+          </span>
+
+          <strong>
+            {{ student.socialMedia.youtube || 'N/A' }}
+          </strong>
+
+        </div>
+
+
+        <div class="info-item">
+
+          <span>
+            LinkedIn
+          </span>
+
+          <strong>
+            {{ student.socialMedia.linkedin || 'N/A' }}
+          </strong>
+
+        </div>
+  
+      </div>
+  
+    } @else {
+  
+      <!-- =========================
+           MODO EDICIÓN
+      ========================== -->
+  
+      <form
+        class="profile-form"
+        [formGroup]="studentForm"
+        (ngSubmit)="saveStudent()"
+      >
+  
+        <div class="profile-form-grid">
+  
+  
+          <!-- NOMBRE -->
+          <div class="profile-field">
+  
+            <label for="fullName">
+              Nombre completo
+            </label>
+  
+            <input
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+            />
+  
+            @if (
+              studentForm.controls.fullName.touched &&
+              studentForm.controls.fullName.invalid
+            ) {
+              <small>
+                El nombre es obligatorio.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- MATRÍCULA -->
+          <div class="profile-field">
+  
+            <label for="matricula">
+              Matrícula
+            </label>
+  
+            <input
+              id="matricula"
+              type="text"
+              formControlName="matricula"
+            />
+  
+            @if (
+              studentForm.controls.matricula.touched &&
+              studentForm.controls.matricula.invalid
+            ) {
+              <small>
+                La matrícula es obligatoria.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- CORREO PERSONAL -->
+          <div class="profile-field">
+  
+            <label for="mail">
+              Correo personal
+            </label>
+  
+            <input
+              id="mail"
+              type="email"
+              formControlName="mail"
+            />
+  
+            @if (
+              studentForm.controls.mail.touched &&
+              studentForm.controls.mail.invalid
+            ) {
+              <small>
+                Ingresa un correo válido.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- CORREO INSTITUCIONAL -->
+          <div class="profile-field">
+  
+            <label for="schoolMail">
+              Correo institucional
+            </label>
+  
+            <input
+              id="schoolMail"
+              type="email"
+              formControlName="schoolMail"
+            />
+  
+            @if (
+              studentForm.controls.schoolMail.touched &&
+              studentForm.controls.schoolMail.invalid
+            ) {
+              <small>
+                Ingresa un correo institucional válido.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- TELÉFONO -->
+          <div class="profile-field">
+  
+            <label for="phone">
+              Teléfono
+            </label>
+  
+            <input
+              id="phone"
+              type="text"
+              formControlName="phone"
+            />
+  
+            @if (
+              studentForm.controls.phone.touched &&
+              studentForm.controls.phone.invalid
+            ) {
+              <small>
+                El teléfono es obligatorio.
+              </small>
+            }
+  
+          </div>
+  
+
+          <!-- CÓMO SUPISTE DE Huellas -->
+          <div class="profile-field">
+            <label for="comoSupisteDeHuellas">
+              ¿Cómo supiste de Huellas?
+            </label>
+
+            <input
+              id="comoSupisteDeHuellas"
+              type="text"
+              formControlName="comoSupisteDeHuellas"
+              placeholder="Evento, redes, medios, referido..."
+            />
+          </div>
+  
+          <!-- ESCUELA -->
+          <div class="profile-field">
+  
+            <label for="school">
+              Escuela
+            </label>
+  
+            <input
+              id="school"
+              type="text"
+              formControlName="school"
+            />
+  
+            @if (
+              studentForm.controls.school.touched &&
+              studentForm.controls.school.invalid
+            ) {
+              <small>
+                La escuela es obligatoria.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- CARRERA -->
+          <div class="profile-field">
+  
+            <label for="career">
+              Carrera
+            </label>
+  
+            <input
+              id="career"
+              type="text"
+              formControlName="career"
+            />
+  
+            @if (
+              studentForm.controls.career.touched &&
+              studentForm.controls.career.invalid
+            ) {
+              <small>
+                La carrera es obligatoria.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- SEMESTRE -->
+          <div class="profile-field">
+  
+            <label for="semester">
+              Semestre
+            </label>
+  
+            <input
+              id="semester"
+              type="number"
+              min="1"
+              max="12"
+              formControlName="semester"
+            />
+  
+            @if (
+              studentForm.controls.semester.touched &&
+              studentForm.controls.semester.invalid
+            ) {
+              <small>
+                El semestre debe estar entre 1 y 12.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- AUDITOR -->
+          <div class="profile-field">
+  
+            <label for="auditorName">
+              Auditor
+            </label>
+  
+            <input
+              id="auditorName"
+              type="text"
+              formControlName="auditorName"
+            />
+  
+          </div>
+  
+  
+          <!-- FECHA NACIMIENTO -->
+          <div class="profile-field">
+  
+            <label for="birthDate">
+              Fecha de nacimiento
+            </label>
+  
+            <app-custom-datepicker
+              id="birthDate"
+              formControlName="birthDate"
+              placeholder="Selecciona la fecha de nacimiento"
+            ></app-custom-datepicker>
+  
+            @if (
+              studentForm.controls.birthDate.touched &&
+              studentForm.controls.birthDate.invalid
+            ) {
+              <small>
+                La fecha de nacimiento es obligatoria.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- HORAS REQUERIDAS -->
+          <div class="profile-field">
+  
+            <label for="desiredHours">
+              Horas requeridas
+            </label>
+  
+            <input
+              id="desiredHours"
+              type="number"
+              min="1"
+              formControlName="desiredHours"
+            />
+  
+            @if (
+              studentForm.controls.desiredHours.touched &&
+              studentForm.controls.desiredHours.invalid
+            ) {
+              <small>
+                Ingresa una cantidad válida de horas.
+              </small>
+            }
+  
+          </div>
+  
+  
+          <!-- FECHA INICIO -->
+          <!-- FECHA INICIO DEL SERVICIO SOCIAL -->
+          <div class="profile-field">
+            <label for="beginDate">
+              Fecha de inicio del servicio social <span class="text-required">*</span>
+            </label>
+            <app-custom-datepicker
+              id="beginDate"
+              formControlName="beginDate"
+              placeholder="DD/MM/AAAA"
+            ></app-custom-datepicker>
+            <span style="font-size: 11.5px; color: #64748b; margin-top: 4px; display: block; line-height: 1.4;">
+              Indica la fecha en que comienzas formalmente tu servicio social en Huellas (no la fecha de inicio de tu carrera universitaria).
+            </span>
+            @if (
+              studentForm.controls.beginDate.touched &&
+              studentForm.controls.beginDate.invalid
+            ) {
+              <small>
+                La fecha de inicio del servicio social es obligatoria.
+              </small>
+            }
+          </div>
+
+          <!-- FECHA FIN DEL SERVICIO SOCIAL -->
+          <div class="profile-field">
+            <label for="endDate">
+              Fecha de conclusión del servicio social
+            </label>
+            <app-custom-datepicker
+              id="endDate"
+              formControlName="endDate"
+              placeholder="DD/MM/AAAA"
+            ></app-custom-datepicker>
+            <span style="font-size: 11.5px; color: #64748b; margin-top: 4px; display: block; line-height: 1.4;">
+              Indica la fecha límite en que debes acabar y acreditar tus horas de servicio social en Huellas (no el fin de tu carrera).
+            </span>
+          </div>
+
+                    <!-- REDES SOCIALES -->
+                    <div class="profile-field">
+
+                      <label for="facebookUsuario">
+                        Facebook
+                      </label>
+          
+                      <input
+                        id="facebookUsuario"
+                        type="text"
+                        formControlName="facebookUsuario"
+                        placeholder="Usuario de Facebook"
+                      />
+          
+                    </div>
+          
+          
+                    <div class="profile-field">
+          
+                      <label for="instagramUsuario">
+                        Instagram
+                      </label>
+          
+                      <input
+                        id="instagramUsuario"
+                        type="text"
+                        formControlName="instagramUsuario"
+                        placeholder="Usuario de Instagram"
+                      />
+          
+                    </div>
+          
+          
+                    <div class="profile-field">
+          
+                      <label for="tiktokUsuario">
+                        TikTok
+                      </label>
+          
+                      <input
+                        id="tiktokUsuario"
+                        type="text"
+                        formControlName="tiktokUsuario"
+                        placeholder="Usuario de TikTok"
+                      />
+          
+                    </div>
+          
+          
+                    <div class="profile-field">
+          
+                      <label for="xUsuario">
+                        X
+                      </label>
+          
+                      <input
+                        id="xUsuario"
+                        type="text"
+                        formControlName="xUsuario"
+                        placeholder="Usuario de X"
+                      />
+          
+                    </div>
+          
+          
+                    <div class="profile-field">
+          
+                      <label for="youtubeUsuario">
+                        YouTube
+                      </label>
+          
+                      <input
+                        id="youtubeUsuario"
+                        type="text"
+                        formControlName="youtubeUsuario"
+                        placeholder="Usuario de YouTube"
+                      />
+          
+                    </div>
+          
+          
+                    <div class="profile-field">
+          
+                      <label for="linkedinUsuario">
+                        LinkedIn
+                      </label>
+          
+                      <input
+                        id="linkedinUsuario"
+                        type="text"
+                        formControlName="linkedinUsuario"
+                        placeholder="Usuario de LinkedIn"
+                      />
+          
+                    </div>
+  
+        </div>
+  
+  
+        <!-- Este botón oculto permite Enter / ngSubmit -->
+        <button
+          type="submit"
+          hidden
+          [disabled]="isSaving"
+        ></button>
+  
+      </form>
+  
+    }
+  
+  </section>
+  
+  
+        <!-- =========================================
+             DOCUMENTOS
+        ========================================== -->
+  
+        <section class="detail-card">
+  
+          <div class="section-title">
+  
+            <div>
+  
+              <span class="section-kicker">
+                Documentación
+              </span>
+  
+              <h2>
+                Documentos del expediente
+              </h2>
+  
+              <p>
+                Consulta, carga, reemplaza o elimina los documentos asociados
+                al servicio social del estudiante.
+              </p>
+  
+            </div>
+  
+          </div>
+  
+  
+          @if (documentError) {
+  
+            <div class="document-error">
+              {{ documentError }}
+            </div>
+  
+          }
+  
+  
+          <div class="documents-grid">
+  
+  
+            <!-- =========================================
+                 CARTA DE ACEPTACIÓN
+            ========================================== -->
+  
+            <article class="document-card">
+  
+              <div class="document-icon">
+                CA
+              </div>
+  
+  
+              <div class="document-info">
+  
+                <strong>
+                  Carta de aceptación
+                </strong>
+  
+                <span>
+                  Documento de ingreso al servicio social.
+                </span>
+  
+              </div>
+  
+  
+              <div class="document-actions">
+  
+                @if (hasValidDocument(student.cartaAceptacion)) {
+  
+                  <button
+                    type="button"
+                    class="document-button"
+                    [disabled]="
+                      isUploading('cartaAceptacion') ||
+                      isDeleting('cartaAceptacion')
+                    "
+                    (click)="openDocument(
+                      student.cartaAceptacion,
+                      'Carta de aceptación'
+                    )"
+                  >
+                    Ver documento
+                  </button>
+  
+  
+                  <input
+                    #cartaAceptacionInput
+                    type="file"
+                    class="document-file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    (change)="onDocumentSelected(
+                      $event,
+                      'cartaAceptacion'
+                    )"
+                  />
+  
+  
+                  <button
+                    type="button"
+                    class="document-upload-button"
+                    [disabled]="
+                      isUploading('cartaAceptacion') ||
+                      isDeleting('cartaAceptacion')
+                    "
+                    (click)="cartaAceptacionInput.click()"
+                  >
+  
+                    @if (isUploading('cartaAceptacion')) {
+                      Subiendo...
+                    } @else {
+                      Reemplazar
+                    }
+  
+                  </button>
+  
+  
+                  <button
+                    type="button"
+                    class="document-delete-button"
+                    [disabled]="
+                      isUploading('cartaAceptacion') ||
+                      isDeleting('cartaAceptacion')
+                    "
+                    (click)="deleteDocument(
+                      'cartaAceptacion',
+                      student.cartaAceptacion
+                    )"
+                  >
+  
+                    @if (isDeleting('cartaAceptacion')) {
+                      Eliminando...
+                    } @else {
+                      Eliminar
+                    }
+  
+                  </button>
+  
+                } @else {
+  
+                  <span class="document-pending">
+                    Pendiente
+                  </span>
+  
+  
+                  <input
+                    #cartaAceptacionInput
+                    type="file"
+                    class="document-file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    (change)="onDocumentSelected(
+                      $event,
+                      'cartaAceptacion'
+                    )"
+                  />
+  
+  
+                  <button
+                    type="button"
+                    class="document-upload-button"
+                    [disabled]="
+                      isUploading('cartaAceptacion') ||
+                      isDeleting('cartaAceptacion')
+                    "
+                    (click)="cartaAceptacionInput.click()"
+                  >
+  
+                    @if (isUploading('cartaAceptacion')) {
+                      Subiendo...
+                    } @else {
+                      Subir documento
+                    }
+  
+                  </button>
+  
+                }
+  
+              </div>
+  
+            </article>
+  
+  
+            <!-- =========================================
+                 CONSTANCIA DE PLÁTICA
+            ========================================== -->
+  
+            <article class="document-card">
+  
+              <div class="document-icon">
+                CP
+              </div>
+  
+  
+              <div class="document-info">
+  
+                <strong>
+                  Constancia de plática
+                </strong>
+  
+                <span>
+                  Comprobante de participación en la plática correspondiente.
+                </span>
+  
+              </div>
+  
+  
+              <div class="document-actions">
+  
+                @if (hasValidDocument(student.constanciaPlatica)) {
+  
+                  <button
+                    type="button"
+                    class="document-button"
+                    [disabled]="
+                      isUploading('constanciaPlatica') ||
+                      isDeleting('constanciaPlatica')
+                    "
+                    (click)="openDocument(
+                      student.constanciaPlatica,
+                      'Constancia de plática'
+                    )"
+                  >
+                    Ver documento
+                  </button>
+  
+  
+                  <input
+                    #constanciaPlaticaInput
+                    type="file"
+                    class="document-file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    (change)="onDocumentSelected(
+                      $event,
+                      'constanciaPlatica'
+                    )"
+                  />
+  
+  
+                  <button
+                    type="button"
+                    class="document-upload-button"
+                    [disabled]="
+                      isUploading('constanciaPlatica') ||
+                      isDeleting('constanciaPlatica')
+                    "
+                    (click)="constanciaPlaticaInput.click()"
+                  >
+  
+                    @if (isUploading('constanciaPlatica')) {
+                      Subiendo...
+                    } @else {
+                      Reemplazar
+                    }
+  
+                  </button>
+  
+  
+                  <button
+                    type="button"
+                    class="document-delete-button"
+                    [disabled]="
+                      isUploading('constanciaPlatica') ||
+                      isDeleting('constanciaPlatica')
+                    "
+                    (click)="deleteDocument(
+                      'constanciaPlatica',
+                      student.constanciaPlatica
+                    )"
+                  >
+  
+                    @if (isDeleting('constanciaPlatica')) {
+                      Eliminando...
+                    } @else {
+                      Eliminar
+                    }
+  
+                  </button>
+  
+                } @else {
+  
+                  <span class="document-pending">
+                    Pendiente
+                  </span>
+  
+  
+                  <input
+                    #constanciaPlaticaInput
+                    type="file"
+                    class="document-file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    (change)="onDocumentSelected(
+                      $event,
+                      'constanciaPlatica'
+                    )"
+                  />
+  
+  
+                  <button
+                    type="button"
+                    class="document-upload-button"
+                    [disabled]="
+                      isUploading('constanciaPlatica') ||
+                      isDeleting('constanciaPlatica')
+                    "
+                    (click)="constanciaPlaticaInput.click()"
+                  >
+  
+                    @if (isUploading('constanciaPlatica')) {
+                      Subiendo...
+                    } @else {
+                      Subir documento
+                    }
+  
+                  </button>
+  
+                }
+  
+              </div>
+  
+            </article>
+  
+  
+            <!-- =========================================
+                 CARTA DE TÉRMINO
+            ========================================== -->
+  
+            <article class="document-card">
+  
+              <div class="document-icon">
+                CT
+              </div>
+  
+  
+              <div class="document-info">
+  
+                <strong>
+                  Carta de término
+                </strong>
+  
+                <span>
+                  Documento final del proceso de servicio social.
+                </span>
+  
+              </div>
+  
+  
+              <div class="document-actions">
+  
+                @if (hasValidDocument(student.cartaTermino)) {
+  
+                  <button
+                    type="button"
+                    class="document-button"
+                    [disabled]="
+                      isUploading('cartaTermino') ||
+                      isDeleting('cartaTermino')
+                    "
+                    (click)="openDocument(
+                      student.cartaTermino,
+                      'Carta de término'
+                    )"
+                  >
+                    Ver documento
+                  </button>
+  
+  
+                  <input
+                    #cartaTerminoInput
+                    type="file"
+                    class="document-file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    (change)="onDocumentSelected(
+                      $event,
+                      'cartaTermino'
+                    )"
+                  />
+  
+  
+                  <button
+                    type="button"
+                    class="document-upload-button"
+                    [disabled]="
+                      isUploading('cartaTermino') ||
+                      isDeleting('cartaTermino')
+                    "
+                    (click)="cartaTerminoInput.click()"
+                  >
+  
+                    @if (isUploading('cartaTermino')) {
+                      Subiendo...
+                    } @else {
+                      Reemplazar
+                    }
+  
+                  </button>
+  
+  
+                  <button
+                    type="button"
+                    class="document-delete-button"
+                    [disabled]="
+                      isUploading('cartaTermino') ||
+                      isDeleting('cartaTermino')
+                    "
+                    (click)="deleteDocument(
+                      'cartaTermino',
+                      student.cartaTermino
+                    )"
+                  >
+  
+                    @if (isDeleting('cartaTermino')) {
+                      Eliminando...
+                    } @else {
+                      Eliminar
+                    }
+  
+                  </button>
+  
+                } @else {
+  
+                  <span class="document-pending">
+                    Pendiente
+                  </span>
+  
+  
+                  <input
+                    #cartaTerminoInput
+                    type="file"
+                    class="document-file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    (change)="onDocumentSelected(
+                      $event,
+                      'cartaTermino'
+                    )"
+                  />
+  
+  
+                  <button
+                    type="button"
+                    class="document-upload-button"
+                    [disabled]="
+                      isUploading('cartaTermino') ||
+                      isDeleting('cartaTermino')
+                    "
+                    (click)="cartaTerminoInput.click()"
+                  >
+  
+                    @if (isUploading('cartaTermino')) {
+                      Subiendo...
+                    } @else {
+                      Subir documento
+                    }
+  
+                  </button>
+  
+                }
+  
+              </div>
+  
+            </article>
+  
+          </div>
+  
+        </section>
+  
+              <!-- =========================================
+           ACREDITACIONES
+      ========================================== -->
+
+      <section class="detail-card accreditation-section">
+
+        <div class="section-title">
+          <div>
+            <span class="section-kicker">
+              Servicio social
+            </span>
+
+            <h2>
+              Acreditaciones
+            </h2>
+
+            <p>
+              Registro de horas y actividades acreditadas del estudiante.
+            </p>
+          </div>
+
+          <div class="activity-count">
+            <strong>
+              {{ accreditations.length }}
+            </strong>
+
+            <span>
+              {{ accreditations.length === 1
+                ? 'acreditación'
+                : 'acreditaciones' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="accreditations-list">
+
+          @for (
+            accreditation of accreditations;
+            track accreditation._id
+          ) {
+
+            <article class="accreditation-card">
+
+              <div class="accreditation-card-header">
+
+                <div>
+                  <span class="accreditation-type">
+                    @switch (accreditation.type) {
+                      @case ('EVENT') {
+                        Evento Huellas
+                      }
+                      @case ('INDUCTION') {
+                        Inducción
+                      }
+                      @case ('IDENTIFICATION') {
+                        Placas de identificación
+                      }
+                      @case ('STERILIZATION') {
+                        Esterilización
+                      }
+                      @case ('ADOPTION') {
+                        Adopción
+                      }
+                      @case ('ADOPTION_MODULE') {
+                        Módulo de adopción
+                      }
+                      @case ('TALK') {
+                        Plática Huellas
+                      }
+                      @case ('CAMPAIGN') {
+                        Campaña
+                      }
+                      @case ('MEDIA') {
+                        Difusión en medios
+                      }
+                      @case ('SOCIAL_MEDIA') {
+                        Redes sociales
+                      }
+                      @case ('DONATION') {
+                        Recaudación de fondos
+                      }
+                      @case ('ADMINISTRATIVE') {
+                        Actividad administrativa
+                      }
+                      @default {
+                        {{ accreditation.type }}
+                      }
+                    }
+                  </span>
+
+                  <h3>
+                    {{ accreditation.date | date:'mediumDate':'UTC' }}
+                  </h3>
+                </div>
+
+                <span
+                  class="accreditation-status"
+                  [class.status-pending]="
+                    accreditation.status === 'pending'
+                  "
+                  [class.status-approved]="
+                    accreditation.status === 'approved'
+                  "
+                  [class.status-rejected]="
+                    accreditation.status === 'rejected'
+                  "
+                >
+                  {{ accreditation.status }}
+                </span>
+
+              </div>
+
+              <div class="accreditation-meta">
+
+                <div>
+                  <span>
+                    Horas acreditadas
+                  </span>
+
+                  <strong>
+                    {{ accreditation.hoursAccredited || 0 }} h
+                  </strong>
+                </div>
+
+                @if (accreditation.hoursPerformed) {
+                  <div>
+                    <span>
+                      Horas realizadas
+                    </span>
+
+                    <strong>
+                      {{ accreditation.hoursPerformed }} h
+                    </strong>
+                  </div>
+                }
+
+                @if (accreditation.quantity) {
+                  <div>
+                    <span>
+                      Cantidad
+                    </span>
+
+                    <strong>
+                      {{ accreditation.quantity }}
+                    </strong>
+                  </div>
+                }
+
+              </div>
+
+              <div class="accreditation-details-toggle">
+
+                <button
+                  type="button"
+                  class="details-button"
+                  (click)="toggleAccreditationDetails(accreditation._id)"
+                >
+                  {{
+                    expandedAccreditationId === accreditation._id
+                      ? 'Ocultar detalle'
+                      : 'Ver detalle'
+                  }}
+                </button>
+              
+              </div>
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'TALK'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Participantes</span>
+
+                    <strong>
+                      {{ accreditation.participantsCount || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Fecha de la plática</span>
+
+                    <strong>
+                      {{ accreditation.date | date:'mediumDate':'UTC' }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'CAMPAIGN'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Animales inscritos</span>
+
+                    <strong>
+                      {{ accreditation.animalsEnrolled || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Infraestructura disponible</span>
+
+                    <strong>
+                      {{
+                        accreditation.infrastructureAvailable
+                          ? 'Sí'
+                          : 'No'
+                      }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'ADOPTION'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Cantidad de adopciones</span>
+
+                    <strong>
+                      {{ accreditation.quantity || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Inicio del periodo de prueba</span>
+
+                    <strong>
+                      {{ accreditation.trialStartDate | date:'mediumDate':'UTC' }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Fin del periodo de prueba</span>
+
+                    <strong>
+                      {{ accreditation.trialEndDate | date:'mediumDate':'UTC' }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'IDENTIFICATION'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Placas gestionadas</span>
+
+                    <strong>
+                      {{ accreditation.quantity || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas por placa</span>
+
+                    <strong>
+                      5 h
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'STERILIZATION'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Esterilizaciones gestionadas</span>
+
+                    <strong>
+                      {{ accreditation.quantity || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas por esterilización</span>
+
+                    <strong>
+                      10 h
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'ADOPTION_MODULE'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Módulos de adopción gestionados</span>
+
+                    <strong>
+                      {{ accreditation.quantity || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas por módulo</span>
+
+                    <strong>
+                      40 h
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'EVENT'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Tipo de evento</span>
+
+                    <strong>
+                      {{
+                        accreditation.eventType === 'SHELTER_CLEANING'
+                          ? 'Limpieza de refugio'
+                          : 'Evento general'
+                      }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas realizadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursPerformed || 0 }} h
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Factor de acreditación</span>
+
+                    <strong>
+                      {{
+                        accreditation.eventType === 'SHELTER_CLEANING'
+                          ? '4×'
+                          : '2×'
+                      }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+              
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'INDUCTION'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Tipo</span>
+
+                    <strong>
+                      Inducción de Servicio Social
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'SOCIAL_MEDIA'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Reacciones obtenidas</span>
+
+                    <strong>
+                      {{ accreditation.reactionsCount || 0 }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas base</span>
+
+                    <strong>
+                      5 h
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Bono por reacciones</span>
+
+                    <strong>
+                      {{ Math.floor((accreditation.reactionsCount || 0) / 5) }} h
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+}
+
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'MEDIA'
+              ) {
+                <div class="accreditation-expanded-details">
+
+                  <div class="detail-item">
+                    <span>Tipo de actividad</span>
+
+                    <strong>
+                      Difusión en medios
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Fecha</span>
+
+                    <strong>
+                      {{ accreditation.date | date:'mediumDate':'UTC' }}
+                    </strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'DONATION'
+              ) {
+                <div class="accreditation-expanded-details">
+              
+                  <div class="detail-item">
+                    <span>Monto recaudado</span>
+              
+                    <strong>
+                      ${{ accreditation.donationAmount || 0 }}
+                    </strong>
+                  </div>
+              
+                  <div class="detail-item">
+                    <span>Regla de acreditación</span>
+              
+                    <strong>
+                      1 h por cada $50
+                    </strong>
+                  </div>
+              
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+              
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+              
+                </div>
+              }
+
+              @if (
+                expandedAccreditationId === accreditation._id &&
+                accreditation.type === 'ADMINISTRATIVE'
+              ) {
+                <div class="accreditation-expanded-details">
+              
+                  <div class="detail-item">
+                    <span>Tipo de actividad</span>
+              
+                    <strong>
+                      Actividad administrativa
+                    </strong>
+                  </div>
+              
+                  <div class="detail-item">
+                    <span>Horas registradas</span>
+              
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+              
+                  <div class="detail-item">
+                    <span>Horas acreditadas</span>
+              
+                    <strong>
+                      {{ accreditation.hoursAccredited || 0 }} h
+                    </strong>
+                  </div>
+              
+                </div>
+              }
+
+              @if (expandedAccreditationId === accreditation._id && accreditation.evidenceUrl) {
+                <div class="accreditation-evidence">
+                  <a
+                    [href]="accreditation.evidenceUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="evidence-link"
+                  >
+                    🔗 Ver evidencia
+                  </a>
+                </div>
+              }
+
+              @if (accreditation.status === 'pending') {
+                <div class="accreditation-actions">
+              
+                  <button
+                    type="button"
+                    class="reject-accreditation-button"
+                    [disabled]="
+                      rejectingAccreditationId === accreditation._id ||
+                      approvingAccreditationId === accreditation._id
+                    "
+                    (click)="rejectAccreditation(accreditation._id)"
+                  >
+                    {{
+                      rejectingAccreditationId === accreditation._id
+                        ? 'Rechazando...'
+                        : 'Rechazar acreditación'
+                    }}
+                  </button>
+              
+                  <button
+                    type="button"
+                    class="approve-accreditation-button"
+                    [disabled]="
+                      approvingAccreditationId === accreditation._id ||
+                      rejectingAccreditationId === accreditation._id
+                    "
+                    (click)="approveAccreditation(accreditation._id)"
+                  >
+                    {{
+                      approvingAccreditationId === accreditation._id
+                        ? 'Aprobando...'
+                        : 'Aprobar acreditación'
+                    }}
+                  </button>
+              
+                </div>
+              }
+
+            </article>
+
+          } @empty {
+
+            <div class="empty-state">
+
+              <strong>
+                Este estudiante aún no tiene acreditaciones
+              </strong>
+
+              <span>
+                Cuando registres una acreditación aparecerá aquí.
+              </span>
+
+            </div>
+
+          }
+
+        </div>
+
+      </section>
+  
+        <!-- =========================================
+             ACTIVIDADES
+        ========================================== -->
+  
+        <section class="detail-card">
+  
+          <div class="section-title">
+  
+            <div>
+  
+              <span class="section-kicker">
+                Participación
+              </span>
+  
+              <h2>
+                Actividades del estudiante
+              </h2>
+  
+              <p>
+                Revisa su estado de participación y horas validadas.
+              </p>
+  
+            </div>
+  
+  
+            <div class="activity-count">
+  
+              <strong>
+                {{ student.assignedActivities.length }}
+              </strong>
+  
+              <span>
+                actividades
+              </span>
+  
+            </div>
+  
+          </div>
+  
+  
+          <div class="activities-list">
+  
+            @for (
+              activity of student.assignedActivities;
+              track activity.activityRef
+            ) {
+  
+              <article class="activity-row">
+  
+                <div
+                  class="activity-icon"
+                  [class.icon-validated]="activity.status === 'validated'"
+                  [class.icon-absent]="activity.status === 'absent'"
+                  [class.icon-attended]="activity.status === 'attended'"
+                >
+  
+                  @switch (activity.status) {
+  
+                    @case ('validated') {
+                      ✓
+                    }
+  
+                    @case ('absent') {
+                      ✕
+                    }
+  
+                    @case ('attended') {
+                      ✓
+                    }
+  
+                    @default {
+                      !
+                    }
+  
+                  }
+  
+                </div>
+  
+  
+                <div class="activity-main">
+  
+                  <span class="activity-type">
+                    {{ activity.type }}
+                  </span>
+  
+                  <h3>
+                    {{ activity.title }}
+                  </h3>
+  
+  
+                  <div
+                    class="activity-status"
+                    [class.status-registered]="activity.status === 'registered'"
+                    [class.status-attended]="activity.status === 'attended'"
+                    [class.status-absent]="activity.status === 'absent'"
+                    [class.status-validated]="activity.status === 'validated'"
+                  >
+  
+                    @switch (activity.status) {
+  
+                      @case ('registered') {
+                        Registrado
+                      }
+  
+                      @case ('attended') {
+                        Asistió
+                      }
+  
+                      @case ('absent') {
+                        No asistió
+                      }
+  
+                      @case ('validated') {
+                        Horas validadas
+                      }
+  
+                      @default {
+                        Registrado
+                      }
+  
+                    }
+  
+                  </div>
+  
+                </div>
+  
+  
+                <div class="activity-meta">
+  
+                  <div>
+                    <span>
+                      Valor
+                    </span>
+                    <strong>
+                      {{ activity.valueInHours }} h
+                    </strong>
+                  </div>
+                  
+                  <div>
+                    <span>
+                      Validadas
+                    </span>
+                    <strong>
+                      {{ activity.validatedHours }} h
+                    </strong>
+                  </div>
+                  
+                  <div>
+                    <span>
+                      Fecha límite
+                    </span>
+                    <strong>
+                      {{ activity.dueDate | date:'mediumDate' }}
+                    </strong>
+                  </div>
+                  
+                  <div>
+                    <span>
+                      Desempeño
+                    </span>
+                  
+                    <strong>
+                      @switch (activity.status === 'absent' ? 'absent' : activity.performance) {
+                        @case ('very_bad') {
+                          Muy malo
+                        }
+                        @case ('bad') {
+                          Malo
+                        }
+                        @case ('good') {
+                          Bueno
+                        }
+                        @case ('very_good') {
+                          Muy bueno
+                        }
+                        @case ('excellent') {
+                          Excelente
+                        }
+                        @case ('absent') {
+                          Inasistencia
+                        }
+                        @default {
+                          Pendiente de evaluación
+                        }
+                      }
+                    </strong>
+                  </div>
+                  
+                  <div>
+                    <span>
+                      Comentarios
+                    </span>
+                  
+                    <strong
+                      [class.comment-expanded]="
+                        expandedCommentId === activity.activityRef
+                      "
+                    >
+                      @if (activity.performanceComment?.trim()) {
+                        {{ activity.performanceComment }}
+                      } @else {
+                        Sin comentarios
+                      }
+                    </strong>
+                  
+                    @if (activity.performanceComment?.trim()) {
+                      <button
+                        type="button"
+                        class="comment-toggle"
+                        (click)="toggleComment(activity.activityRef)"
+                      >
+                        {{
+                          expandedCommentId === activity.activityRef
+                            ? 'Ocultar comentario'
+                            : 'Ver comentario'
+                        }}
+                      </button>
+                    }
+                  </div>
+  
+                </div>
+  
+              </article>
+  
+            } @empty {
+  
+              <div class="empty-state">
+  
+                <strong>
+                  Este estudiante aún no tiene actividades
+                </strong>
+  
+                <span>
+                  Cuando se registre a una actividad aparecerá aquí.
+                </span>
+  
+              </div>
+  
+            }
+  
+          </div>
+  
+        </section>
+  
+      } @else {
+  
+        <div class="detail-error">
+          No se pudo cargar el estudiante.
+        </div>
+  
+      }
+  
+    }
+
+    @if (showAccreditationModal) {
+      <div
+        class="confirmation-overlay"
+        (click)="closeAccreditationModal()"
+      >
+        <div
+          class="accreditation-modal"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="accreditation-modal-header">
+            <div>
+              <span class="section-eyebrow">Servicio social</span>
+              <h2>Nueva acreditación</h2>
+              <p>
+                Registra una actividad realizada por el voluntario.
+              </p>
+            </div>
+    
+            <button
+              type="button"
+              class="modal-close-button"
+              (click)="closeAccreditationModal()"
+            >
+              ×
+            </button>
+          </div>
+    
+          <div class="accreditation-modal-body">
+            <div class="accreditation-form-group">
+              <label for="accreditationType">
+                Tipo de acreditación
+              </label>
+            
+              <app-custom-select
+                id="accreditationType"
+                [options]="accreditationTypeOptions"
+                [(ngModel)]="selectedAccreditationType"
+                placeholder="Selecciona una opción"
+              ></app-custom-select>
+            </div>
+
+            @if (selectedAccreditationType === 'EVENT') {
+              <div class="accreditation-form-grid">
+            
+                <div class="accreditation-form-group">
+                  <label for="eventDate">
+                    Fecha de la actividad
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="eventDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="eventType">
+                    Tipo de evento
+                  </label>
+            
+                  <app-custom-select
+                    id="eventType"
+                    [options]="eventTypeOptions"
+                    [(ngModel)]="eventType"
+                    placeholder="Selecciona un tipo"
+                  ></app-custom-select>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="hoursPerformed">
+                    Horas realizadas
+                  </label>
+            
+                  <input
+                    id="hoursPerformed"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    placeholder="Ej. 3"
+                    [(ngModel)]="hoursPerformed"
+                  />
+                </div>
+            
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'INDUCTION') {
+              <div class="accreditation-form-group">
+                <label for="inductionDate">
+                  Fecha de la inducción
+                </label>
+            
+                <app-custom-datepicker
+                  id="inductionDate"
+                  [(ngModel)]="eventDate"
+                  placeholder="Selecciona la fecha"
+                ></app-custom-datepicker>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'IDENTIFICATION') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="identificationDate">
+                    Fecha de la actividad
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="identificationDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="identificationQuantity">
+                    Personas identificadas
+                  </label>
+            
+                  <input
+                    id="identificationQuantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Ej. 3"
+                    [(ngModel)]="identificationQuantity"
+                  />
+                </div>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'STERILIZATION') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="sterilizationDate">
+                    Fecha de la actividad
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="sterilizationDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="sterilizationQuantity">
+                    Animales vinculados
+                  </label>
+            
+                  <input
+                    id="sterilizationQuantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Ej. 3"
+                    [(ngModel)]="sterilizationQuantity"
+                  />
+                </div>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'ADOPTION') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="adoptionDate">
+                    Fecha de la adopción
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="adoptionDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="adoptionQuantity">
+                    Adopciones vinculadas
+                  </label>
+            
+                  <input
+                    id="adoptionQuantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Ej. 1"
+                    [(ngModel)]="adoptionQuantity"
+                  />
+                </div>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>Periodo de prueba de 15 días</strong>
+                <p>
+                  Las horas de esta acreditación se asignarán
+                  después de que termine el periodo de prueba y
+                  la acreditación sea aprobada.
+                </p>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'ADOPTION_MODULE') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="adoptionModuleDate">
+                    Fecha de la actividad
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="adoptionModuleDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="adoptionModuleQuantity">
+                    Módulos de adopción coordinados
+                  </label>
+            
+                  <input
+                    id="adoptionModuleQuantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Ej. 1"
+                    [(ngModel)]="adoptionModuleQuantity"
+                  />
+                </div>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'TALK') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="talkDate">
+                    Fecha de la plática
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="talkDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="talkParticipantsCount">
+                    Número de participantes
+                  </label>
+            
+                  <input
+                    id="talkParticipantsCount"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Ej. 50"
+                    [(ngModel)]="talkParticipantsCount"
+                  />
+                </div>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>Requisito mínimo: 50 participantes</strong>
+                <p>
+                  La plática genera 50 horas de acreditación cuando
+                  cuenta con al menos 50 participantes.
+                </p>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'CAMPAIGN') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="campaignDate">
+                    Fecha de la campaña
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="campaignDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="campaignAnimalsEnrolled">
+                    Animales inscritos
+                  </label>
+            
+                  <input
+                    id="campaignAnimalsEnrolled"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Ej. 60"
+                    [(ngModel)]="campaignAnimalsEnrolled"
+                  />
+                </div>
+
+                <div class="accreditation-form-group">
+                  <label for="campaignInfrastructureAvailable">
+                    Infraestructura disponible
+                  </label>
+                
+                  <app-custom-select
+                    id="campaignInfrastructureAvailable"
+                    [options]="campaignInfrastructureOptions"
+                    [(ngModel)]="campaignInfrastructureAvailable"
+                  ></app-custom-select>
+                </div>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>Requisito para acreditar 100 horas</strong>
+                <p>
+                  La campaña debe contar con al menos 60 animales inscritos
+                  y disponer de infraestructura para realizarla.
+                </p>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'MEDIA') {
+              <div class="accreditation-form-group">
+                <label for="mediaDate">
+                  Fecha de la difusión
+                </label>
+            
+                <app-custom-datepicker
+                  id="mediaDate"
+                  [(ngModel)]="mediaDate"
+                  placeholder="Selecciona la fecha"
+                ></app-custom-datepicker>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>30 horas de acreditación</strong>
+                <p>
+                  La difusión o publicación gratuita del proyecto Huellas
+                  en medios genera 30 horas de acreditación.
+                </p>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'SOCIAL_MEDIA') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="socialMediaDate">
+                    Fecha de la publicación
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="socialMediaDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="socialMediaReactionsCount">
+                    Número de reacciones
+                  </label>
+            
+                  <input
+                    id="socialMediaReactionsCount"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Ej. 25"
+                    [(ngModel)]="socialMediaReactionsCount"
+                  />
+                </div>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>5 horas base + 1 hora por cada 5 reacciones</strong>
+                <p>
+                  La publicación debe estar aprobada por Huellas, etiquetar a Huellas
+                  y aparecer en las redes de Huellas para generar acreditación.
+                </p>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'DONATION') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="donationDate">
+                    Fecha de la recaudación
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="donationDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="donationAmount">
+                    Monto recaudado (MXN)
+                  </label>
+            
+                  <input
+                    id="donationAmount"
+                    type="number"
+                    min="0"
+                    step="50"
+                    placeholder="Ej. 250"
+                    [(ngModel)]="donationAmount"
+                  />
+                </div>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>1 hora por cada $50 recaudados</strong>
+                <p>
+                  La recaudación debe haber sido previamente acordada
+                  y contar con la evidencia correspondiente.
+                </p>
+              </div>
+            }
+
+            @if (selectedAccreditationType === 'ADMINISTRATIVE') {
+              <div class="accreditation-form-grid">
+                <div class="accreditation-form-group">
+                  <label for="administrativeDate">
+                    Fecha de la actividad
+                  </label>
+            
+                  <app-custom-datepicker
+                    id="administrativeDate"
+                    [(ngModel)]="eventDate"
+                    placeholder="Selecciona la fecha"
+                  ></app-custom-datepicker>
+                </div>
+            
+                <div class="accreditation-form-group">
+                  <label for="administrativeHoursAccredited">
+                    Horas a acreditar
+                  </label>
+            
+                  <input
+                    id="administrativeHoursAccredited"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    placeholder="Ej. 3"
+                    [(ngModel)]="administrativeHoursAccredited"
+                  />
+                </div>
+              </div>
+            
+              <div class="accreditation-info-box">
+                <strong>Horas determinadas por Huellas</strong>
+                <p>
+                  Las horas de las actividades administrativas se determinan
+                  de acuerdo con la actividad realizada.
+                </p>
+              </div>
+            }
+
+            <div class="accreditation-form-group">
+
+              <label for="evidenceUrl">
+                Evidencia
+              </label>
+            
+              <input
+                id="evidenceUrl"
+                type="url"
+                placeholder="Pega aquí el enlace de la evidencia"
+                [(ngModel)]="evidenceUrl"
+              />
+            
+              <small>
+                Puedes agregar un enlace de Google Drive, OneDrive u otro repositorio.
+              </small>
+            
+            </div>
+          </div>
+    
+          <div class="accreditation-modal-footer">
+            <button
+              type="button"
+              class="action-button secondary-action-button"
+              (click)="closeAccreditationModal()"
+            >
+              Cancelar
+            </button>
+          
+            <button
+                type="button"
+                class="action-button primary-action-button"
+                (click)="createAccreditation()"
+              >
+                Registrar acreditación
+              </button>
+          </div>
+        </div>
+      </div>
+    }
+  
+</div>
+  
+  
+  <!-- =========================================
+       VISOR DE DOCUMENTOS
+  ========================================== -->
+  
+  @if (documentViewerOpen) {
+  
+    <div class="document-viewer-overlay">
+  
+      <div class="document-viewer">
+  
+  
+        <!-- HEADER DEL VISOR -->
+  
+        <div class="document-viewer-header">
+  
+          <div class="document-viewer-heading">
+  
+            <button
+              type="button"
+              class="document-viewer-back"
+              (click)="closeDocumentViewer()"
+            >
+              ← Volver al expediente
+            </button>
+  
+  
+            <div>
+  
+              <span class="document-viewer-kicker">
+                Documento del expediente
+              </span>
+  
+              <h2>
+                {{ documentViewerTitle }}
+              </h2>
+  
+            </div>
+  
+          </div>
+  
+  
+          <button
+            type="button"
+            class="document-viewer-close"
+            (click)="closeDocumentViewer()"
+            aria-label="Cerrar documento"
+          >
+            ✕
+          </button>
+  
+        </div>
+  
+  
+        <!-- CONTENIDO DEL VISOR -->
+  
+        <div class="document-viewer-content">
+  
+          @if (documentViewerLoading) {
+  
+            <div class="document-viewer-loading">
+              Cargando documento...
+            </div>
+  
+          } @else if (documentViewerUrl) {
+  
+            <iframe
+              class="document-viewer-frame"
+              [src]="documentViewerUrl"
+              [title]="documentViewerTitle"
+            ></iframe>
+  
+          }
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  }

@@ -1,0 +1,32 @@
+.card-header {
+  background: linear-gradient(to right, #28a745, #218838);
+  border-radius: 5px 5px 0 0;
+  padding: 2rem;
+}
+.card-header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+.btn-primary {
+  background: #28a745;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+}
+.btn-primary:hover {
+  background: #218838;
+}
+.form-control {
+  padding: 1rem;
+  font-size: 1rem;
+}
+.form-control:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+.custom-label {
+  height: 30px;
+  display: flex;
+  margin-left: 8px;
+  align-items: center;
+}  

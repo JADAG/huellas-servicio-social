@@ -1,0 +1,6 @@
+    <h2>Mascotas</h2>
+    <ul>
+      @for (pet of filteredData | keyvalue; track pet.key) {
+        <li>{{ pet.key }}: {{ pet.value }}</li>
+      }
+    </ul>

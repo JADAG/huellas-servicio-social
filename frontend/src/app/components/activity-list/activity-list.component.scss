@@ -1,0 +1,1160 @@
+/* ===============================
+   PÁGINA
+================================ */
+
+.activities-page {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+
+/* ===============================
+   TARJETA PRINCIPAL
+================================ */
+
+.activities-card {
+  overflow: hidden;
+
+  border: 1px solid rgba(36, 54, 111, 0.08);
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.98);
+
+  box-shadow:
+    0 24px 70px rgba(36, 54, 111, 0.1);
+}
+
+
+/* ===============================
+   ENCABEZADO
+================================ */
+
+.activities-header {
+  padding: 40px 46px;
+
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(255, 255, 255, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #24366f 0%,
+      #334c91 55%,
+      #609d54 135%
+    );
+
+  color: white;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 8px;
+
+  color: #cce8bd;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.activities-header h1 {
+  margin: 0;
+
+  font-size: 34px;
+  font-weight: 750;
+}
+
+.activities-header p {
+  margin: 8px 0 0;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 14px;
+}
+
+
+/* ===============================
+   CONTENIDO
+================================ */
+
+.activities-content {
+  padding: 32px 36px 42px;
+}
+
+
+/* ===============================
+   TOOLBAR
+================================ */
+
+.activity-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 24px;
+
+  margin-bottom: 30px;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-box label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #343b47;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.search-input {
+  min-height: 48px;
+
+  padding: 11px 14px;
+
+  border: 1px solid #dce2e8;
+  border-radius: 11px;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #78bc4b;
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 4px rgba(120, 188, 75, 0.14);
+}
+
+
+/* ===============================
+   CONTADOR
+================================ */
+
+.activity-count {
+  display: flex;
+  align-items: baseline;
+
+  gap: 6px;
+
+  padding: 10px 15px;
+
+  border-radius: 12px;
+
+  background: #f3f6fa;
+}
+
+.count-number {
+  color: #24366f;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.count-label {
+  color: #838b96;
+
+  font-size: 12px;
+}
+
+
+/* ===============================
+   LISTA
+================================ */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+
+/* ===============================
+   TARJETA DE ACTIVIDAD
+================================ */
+
+.activity-item {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 22px;
+
+  border: 1px solid #e2e7ed;
+  border-radius: 17px;
+
+  background: white;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.activity-item:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(36, 54, 111, 0.22);
+
+  box-shadow:
+    0 14px 35px rgba(36, 54, 111, 0.08);
+}
+
+
+/* ===============================
+   NÚMERO
+================================ */
+
+.activity-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  flex: 0 0 54px;
+
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #24366f,
+      #3e59a2
+    );
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  box-shadow:
+    0 8px 20px rgba(36, 54, 111, 0.18);
+}
+
+
+/* ===============================
+   INFORMACIÓN
+================================ */
+
+.activity-main {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.activity-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 5px;
+}
+
+.activity-type {
+  display: inline-flex;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  background: rgba(112, 173, 71, 0.12);
+
+  color: #5b9e36;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.activity-hours {
+  color: #858d98;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.activity-title {
+  margin: 0 0 5px;
+
+  color: #24366f;
+
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.activity-description {
+  max-width: 760px;
+
+  margin: 0 0 15px;
+
+  color: #6e7784;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* ===============================
+   METADATOS
+================================ */
+
+.activity-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px 28px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.meta-label {
+  color: #9aa1ab;
+
+  font-size: 9px;
+  font-weight: 750;
+
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.meta-value {
+  color: #4b5561;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activity-id {
+  max-width: 250px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta-value.muted {
+  color: #a0a7af;
+}
+
+
+/* ===============================
+   LINK
+================================ */
+
+.activity-link {
+  color: #334c91;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+.activity-link:hover {
+  color: #24366f;
+
+  text-decoration: underline;
+}
+
+
+/* ===============================
+   ACCIONES
+================================ */
+
+.activity-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  flex: 0 0 155px;
+}
+
+.action-button {
+  width: 100%;
+
+  padding: 10px 13px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+
+/* REGISTRARSE */
+
+.register-button {
+  border: 1px solid #69af41;
+
+  background:
+    linear-gradient(
+      135deg,
+      #71bf45,
+      #5ca838
+    );
+
+  color: white;
+
+  box-shadow:
+    0 7px 16px rgba(92, 168, 56, 0.15);
+}
+
+
+
+.register-button:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #67b63d,
+      #519b30
+    );
+
+  box-shadow:
+    0 9px 20px rgba(92, 168, 56, 0.2);
+}
+
+/* CANCELAR REGISTRO */
+.cancel-registration-button {
+  border: 1px solid #e0b8b8;
+  background: #fff8f8;
+  color: #a34e4e;
+
+  box-shadow:
+    0 6px 14px rgba(163, 78, 78, 0.08);
+}
+
+.cancel-registration-button:hover {
+  border-color: #d59a9a;
+  background: #fff1f1;
+
+  box-shadow:
+    0 8px 18px rgba(163, 78, 78, 0.12);
+}
+
+/* ELIMINAR */
+
+.delete-button {
+  border: 1px solid #e0e4e9;
+
+  background: white;
+
+  color: #a34e4e;
+}
+
+.delete-button:hover {
+  border-color: #d9aaaa;
+
+  background: #fff7f7;
+}
+
+
+/* ===============================
+   VACÍO
+================================ */
+
+.empty-state {
+  padding: 60px 20px;
+
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin: 0 auto 12px;
+
+  border-radius: 50%;
+
+  background: #f0f3f8;
+
+  color: #24366f;
+
+  font-weight: 800;
+}
+
+.empty-state h3 {
+  margin: 0;
+
+  color: #24366f;
+
+  font-size: 16px;
+}
+
+.empty-state p {
+  margin: 6px 0 0;
+
+  color: #8b929c;
+
+  font-size: 12px;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 800px) {
+
+  .activities-page {
+    padding: 24px 14px 50px;
+  }
+
+  .activities-header {
+    padding: 30px 24px;
+  }
+
+  .activities-header h1 {
+    font-size: 27px;
+  }
+
+  .activities-content {
+    padding: 24px 18px 30px;
+  }
+
+  .activity-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activity-count {
+    width: fit-content;
+  }
+
+  .activity-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .activity-main {
+    min-width: calc(100% - 80px);
+  }
+
+  .activity-actions {
+    width: 100%;
+
+    flex: 1 1 100%;
+    flex-direction: row;
+
+    padding-left: 74px;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  .activity-item {
+    display: block;
+  }
+
+  .activity-number {
+    margin-bottom: 14px;
+  }
+
+  .activity-actions {
+    padding-left: 0;
+    margin-top: 18px;
+
+    flex-direction: column;
+  }
+
+  .activity-meta {
+    flex-direction: column;
+
+    gap: 10px;
+  }
+
+}
+
+.registered-button,
+.registered-button:hover,
+.registered-button:focus,
+.registered-button:active,
+.registered-button:disabled {
+  background: #e5e7eb !important;
+  border: 1px solid #d1d5db !important;
+  color: #7b8491 !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+
+  cursor: not-allowed !important;
+
+  opacity: 1 !important;
+}
+
+
+/* NO ASISTIÓ */
+.absent-state-button,
+.absent-state-button:hover,
+.absent-state-button:focus,
+.absent-state-button:active,
+.absent-state-button:disabled {
+  border: 1px solid #e7c4c4 !important;
+  background: #fff5f5 !important;
+  color: #a34e4e !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+
+
+/* HORAS VALIDADAS */
+.validated-state-button,
+.validated-state-button:hover,
+.validated-state-button:focus,
+.validated-state-button:active,
+.validated-state-button:disabled {
+  border: 1px solid #cbd4e3 !important;
+  background: #eef2fb !important;
+  color: #334c91 !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+
+.manage-button {
+  border: 1px solid #cbd4e3;
+
+  background: #f4f7fb;
+
+  color: #334c91;
+}
+
+.manage-button:hover {
+  border-color: #aebbd2;
+
+  background: #eaf0f8;
+}
+
+/* ===============================
+   MODAL DE CONFIRMACIÓN
+================================ */
+
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(20, 28, 48, 0.48);
+
+  backdrop-filter: blur(3px);
+}
+
+.confirmation-modal {
+  width: min(460px, 100%);
+
+  padding: 30px;
+
+  border: 1px solid rgba(36, 54, 111, 0.1);
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 24px 70px rgba(20, 28, 48, 0.22);
+
+  text-align: center;
+
+  animation: confirmation-enter 0.22s ease;
+}
+
+.confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 16px;
+
+  border-radius: 50%;
+
+  background: rgba(180, 70, 70, 0.1);
+  color: #a34e4e;
+
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.confirmation-modal h2 {
+  margin: 0;
+
+  color: #24366f;
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.confirmation-modal p {
+  margin: 12px 0 0;
+
+  color: #737c88;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.confirmation-modal p strong {
+  color: #414b57;
+  font-weight: 800;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 26px;
+}
+
+.confirmation-cancel-button,
+.confirmation-delete-button {
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.confirmation-cancel-button {
+  border: 1px solid #dce2e8;
+
+  background: #ffffff;
+  color: #56606c;
+}
+
+.confirmation-cancel-button:hover:not(:disabled) {
+  border-color: #c8cfd8;
+  background: #f7f9fb;
+
+  transform: translateY(-1px);
+}
+
+.confirmation-delete-button {
+  border: 1px solid #b75a5a;
+
+  background: #b75a5a;
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 16px rgba(183, 90, 90, 0.18);
+}
+
+.confirmation-delete-button:hover:not(:disabled) {
+  background: #a94d4d;
+  border-color: #a94d4d;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 9px 20px rgba(183, 90, 90, 0.24);
+}
+
+.confirmation-cancel-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.confirmation-delete-button:disabled {
+  cursor: wait;
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================
+   CUPO DE PARTICIPANTES
+========================= */
+
+.participant-meta-item {
+  min-width: 150px;
+}
+
+.participant-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  font-weight: 700;
+}
+
+.participant-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+}
+
+.participant-count.available {
+  color: #5ca83a;
+}
+
+.participant-count.full {
+  color: #c84b4b;
+}
+
+.participant-count.unlimited {
+  color: #24366f;
+}
+
+.participant-count small {
+  color: #858c95;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   CUPO LLENO
+========================= */
+
+.full-button {
+  border: 1px solid rgba(200, 75, 75, 0.16);
+
+  background: rgba(200, 75, 75, 0.08);
+
+  color: #b44444;
+
+  cursor: not-allowed;
+
+  opacity: 1;
+}
+
+/* ===============================
+   ANIMACIÓN DEL MODAL
+================================ */
+
+@keyframes confirmation-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===============================
+   ESTADO ELIMINANDO
+================================ */
+
+.delete-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.delete-spinner {
+  width: 14px;
+  height: 14px;
+
+  flex: 0 0 14px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: delete-spinner-rotation 0.7s linear infinite;
+}
+
+/* ===============================
+   CANCELACIÓN DE REGISTRO
+================================ */
+
+.cancel-registration-icon {
+  background: rgba(225, 151, 55, 0.12);
+  color: #b87522;
+}
+
+@keyframes delete-spinner-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   MODAL DE PARTICIPANTES
+========================================= */
+
+.participants-modal {
+  width: min(560px, 90vw);
+  max-height: 80vh;
+  overflow-y: hidden;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.participants-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.participants-modal-header h2 {
+  margin: 4px 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.participants-modal-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.modal-close-button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f3f5;
+  color: #333;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.modal-close-button:hover {
+  background: #e5e7eb;
+}
+
+.participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.participant-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #f9fafb;
+  transition: 0.2s ease;
+}
+
+.participant-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.participant-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #31518f;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.participant-info {
+  display: flex;
+  align-items: center;
+}
+
+.participant-info strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.participants-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.participants-modal-footer .action-button {
+  min-width: 120px;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #31518f;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: 0.2s ease;
+}
+
+.participants-modal-footer .action-button:hover {
+  background: #263f73;
+  transform: translateY(-1px);
+}
+
+.participants-modal-footer .action-button {
+  min-width: 120px;
+}
+
+.participants-loading,
+.empty-participants {
+  padding: 30px 10px;
+  text-align: center;
+}
+
+.empty-participants h3 {
+  margin-bottom: 6px;
+}
+
+.empty-participants p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.participants-button {
+  background: #eef3ff;
+  color: #31518f;
+  border: 1px solid #31518f;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.participants-button:hover {
+  background: #31518f;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ===============================
+   RESPONSIVE DEL MODAL
+================================ */
+
+@media (max-width: 520px) {
+  .confirmation-overlay {
+    padding: 16px;
+  }
+
+  .confirmation-modal {
+    padding: 24px 20px;
+  }
+
+  .confirmation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirmation-cancel-button,
+.confirmation-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 176px;
+  height: 44px;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+}

@@ -1,0 +1,471 @@
+<div class="surveys-page">
+
+  <div class="surveys-card">
+
+    <!-- ENCABEZADO -->
+    <header class="surveys-header">
+      <div>
+        <span class="eyebrow">Información recopilada</span>
+        <h1>Encuestas</h1>
+        <p>
+          Consulta las respuestas registradas sobre mascotas y bienestar animal.
+        </p>
+      </div>
+    </header>
+
+    <div class="surveys-content">
+
+      <!-- BUSCADOR + CONTADOR -->
+      <div class="survey-toolbar">
+
+        <div class="search-box">
+          <label for="table-filtering-search">
+            Buscar encuesta
+          </label>
+
+          <input
+            id="table-filtering-search"
+            class="form-control search-input"
+            type="text"
+            [formControl]="filter"
+            placeholder="Buscar..."
+          />
+        </div>
+
+        <div class="survey-count">
+          <span class="count-number">
+            {{ filteredData.length }}
+          </span>
+
+          <span class="count-label">
+            {{ filteredData.length === 1 ? 'encuesta' : 'encuestas' }}
+          </span>
+        </div>
+
+      </div>
+
+
+      <!-- LISTA DE ENCUESTAS -->
+      <div class="survey-list">
+
+        @for (survey of filteredData; track survey.id; let i = $index) {
+
+          <article
+            class="survey-item"
+            [class.expanded]="expandedSurveyId === survey.id"
+          >
+
+            <!-- RESUMEN -->
+            <div class="survey-summary">
+
+              <div class="survey-number">
+                {{ i + 1 }}
+              </div>
+
+              <div class="survey-main-info">
+
+                <span class="survey-label">
+                  Encuesta
+                </span>
+
+                <h2>
+                  {{
+                    survey.estudiante
+                      ? survey.estudiante
+                      : 'Encuesta de bienestar animal'
+                  }}
+                </h2>
+
+                <div class="summary-meta">
+
+                  <span>
+                    <strong>Mascotas:</strong>
+                    {{ yesNo(survey.tiene_mascotas) }}
+                  </span>
+
+                  <span>
+                    <strong>Tipo:</strong>
+                    {{ survey.tipos_mascotas || 'Sin dato' }}
+                  </span>
+
+                  <span>
+                    <strong>Perros:</strong>
+                    {{ survey.cuantos_perros }}
+                  </span>
+
+                  <span>
+                    <strong>Gatos:</strong>
+                    {{ survey.cuantos_gatos }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="details-button"
+                (click)="toggleSurvey(survey.id)"
+              >
+                @if (expandedSurveyId === survey.id) {
+                  Ocultar detalles
+                  <span class="button-arrow">↑</span>
+                } @else {
+                  Ver detalles
+                  <span class="button-arrow">↓</span>
+                }
+              </button>
+
+            </div>
+
+
+            <!-- DETALLES -->
+            @if (expandedSurveyId === survey.id) {
+
+              <div class="survey-details">
+
+                <!-- SECCIÓN 1 -->
+                <section class="detail-section">
+
+                  <div class="section-heading">
+                    <span class="section-number">01</span>
+
+                    <div>
+                      <h3>Información de las mascotas</h3>
+                      <p>
+                        Datos generales sobre las mascotas registradas.
+                      </p>
+                    </div>
+                  </div>
+
+
+                  <div class="detail-grid">
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Tiene mascotas
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.tiene_mascotas) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Tipo de mascota
+                      </span>
+                      <span class="field-value">
+                        {{ survey.tipos_mascotas || 'Sin dato' }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Número de perros
+                      </span>
+                      <span class="field-value">
+                        {{ survey.cuantos_perros }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Número de gatos
+                      </span>
+                      <span class="field-value">
+                        {{ survey.cuantos_gatos }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Mascota identificada
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.mascota_identificada) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Mascota esterilizada
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.mascota_esterilizada) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field detail-field-wide">
+                      <span class="field-label">
+                        Razón para no esterilizar
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.comentario_esterilizacion ||
+                          'No especificada'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Interés en información sobre esterilización
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.interes_esterilizacion) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Vacunas al día
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.vacunacion) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Frecuencia de desparasitación
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.frecuencia_desparasitacion ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Visitas al veterinario
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.frecuencia_veterinario ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Suministro de agua y alimento
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.frecuencia_alimento ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Lugar donde vive
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.espacio_vivienda ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Condiciones del espacio
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.condiciones_espacio ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                  </div>
+
+                </section>
+
+
+                <!-- SECCIÓN 2 -->
+                <section class="detail-section">
+
+                  <div class="section-heading">
+                    <span class="section-number">02</span>
+
+                    <div>
+                      <h3>Bienestar animal en la comunidad</h3>
+                      <p>
+                        Percepción sobre animales y servicios en la colonia.
+                      </p>
+                    </div>
+                  </div>
+
+
+                  <div class="detail-grid">
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Interés en charla de bienestar animal
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.interes_platica) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field detail-field-wide">
+                      <span class="field-label">
+                        Condiciones de vida en la colonia
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.condiciones_colonia ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Instalaciones veterinarias suficientes
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.instalaciones_suficientes) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field detail-field-wide">
+                      <span class="field-label">
+                        Relación de las mascotas con sus familias
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.relacion_mascota_familia_colonia ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Perros y gatos callejeros
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.animales_callejeros) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Salud de animales callejeros
+                      </span>
+                      <span class="field-value">
+                        {{
+                          survey.salud_callejeros ||
+                          'Sin dato'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Signos de abuso o abandono
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.maltrato_callejeros) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Reproducción descontrolada
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.reproduccion_descontrolada) }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Conoce campañas de esterilización
+                      </span>
+                      <span class="field-value">
+                        {{
+                          yesNo(
+                            survey.campanas_esterilizacion_colonia
+                          )
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="detail-field">
+                      <span class="field-label">
+                        Disposición a contribuir
+                      </span>
+                      <span class="field-value">
+                        {{ yesNo(survey.contribucion_voluntaria) }}
+                      </span>
+                    </div>
+
+                  </div>
+
+                </section>
+
+
+                <!-- SECCIÓN 3 -->
+                <section class="detail-section last-section">
+
+                  <div class="section-heading">
+                    <span class="section-number">03</span>
+
+                    <div>
+                      <h3>Comentarios adicionales</h3>
+                      <p>
+                        Información complementaria proporcionada
+                        en la encuesta.
+                      </p>
+                    </div>
+                  </div>
+
+
+                  <div class="comments-box">
+                    {{
+                      survey.comentarios_generales ||
+                      'No se proporcionaron comentarios adicionales.'
+                    }}
+                  </div>
+
+                </section>
+
+              </div>
+            }
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+              ?
+            </div>
+
+            <h3>No se encontraron encuestas</h3>
+
+            <p>
+              Intenta cambiar el término de búsqueda.
+            </p>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+  </div>
+</div>

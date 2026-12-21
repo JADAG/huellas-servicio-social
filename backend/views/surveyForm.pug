@@ -1,0 +1,85 @@
+doctype html
+html(lang="es")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Encuesta de Mascotas
+  body
+    h1 Encuesta
+    form(action="/survey/form/submit" method="POST")
+      label(for="hasPets") ¿Tiene mascotas?
+      input(type="checkbox" id="hasPets" name="hasPets")
+      br
+      label(for="petType") ¿Qué tipo de mascota tienes?
+      input(type="text" id="petType" name="petType")
+      br
+      label(for="dogCount") ¿Cuántas mascotas tiene? [Perro]
+      input(type="number" id="dogCount" name="dogCount" min="0")
+      br
+      label(for="catCount") ¿Cuántas mascotas tiene? [Gato]
+      input(type="number" id="catCount" name="catCount" min="0")
+      br
+      label(for="petIdentified") ¿Tiene identificada a su mascota (collar o arnés con placa, microchip)?
+      input(type="checkbox" id="petIdentified" name="petIdentified")
+      br
+      label(for="spayedNeutered") ¿Está esterilizada su mascota?
+      input(type="checkbox" id="spayedNeutered" name="spayedNeutered")
+      br
+      label(for="reasonNotSpayedNeutered") Si no está esterilizada, explique por qué:
+      input(type="text" id="reasonNotSpayedNeutered" name="reasonNotSpayedNeutered")
+      br
+      label(for="interestedInSpayNeuterInfo") ¿Está interesado en recibir información sobre esterilización?
+      input(type="checkbox" id="interestedInSpayNeuterInfo" name="interestedInSpayNeuterInfo")
+      br
+      label(for="vaccinationUpToDate") ¿Las vacunas de su mascota están al día?
+      input(type="checkbox" id="vaccinationUpToDate" name="vaccinationUpToDate")
+      br
+      label(for="dewormingFrequency") ¿Con qué frecuencia desparasita a su mascota?
+      input(type="text" id="dewormingFrequency" name="dewormingFrequency")
+      br
+      label(for="vetVisitFrequency") ¿Con qué frecuencia lleva a su mascota al veterinario?
+      input(type="text" id="vetVisitFrequency" name="vetVisitFrequency")
+      br
+      label(for="foodWaterFrequency") ¿Con qué frecuencia proporciona agua y comida a su mascota?
+      input(type="text" id="foodWaterFrequency" name="foodWaterFrequency")
+      br
+      label(for="petLivingSpace") ¿Dónde vive su mascota?
+      input(type="text" id="petLivingSpace" name="petLivingSpace")
+      br
+      label(for="petSpaceConditions") ¿En qué condiciones vive su mascota la mayor parte del tiempo en el espacio mencionado?
+      input(type="text" id="petSpaceConditions" name="petSpaceConditions")
+      br
+      label(for="interestedInAnimalWelfareTalk") ¿Le gustaría asistir a una charla gratuita de bienestar animal de una hora?
+      input(type="checkbox" id="interestedInAnimalWelfareTalk" name="interestedInAnimalWelfareTalk")
+      br
+      label(for="livingConditionsInColony") ¿Cómo describiría las condiciones de vida de los perros y gatos en su colonia?
+      input(type="text" id="livingConditionsInColony" name="livingConditionsInColony")
+      br
+      label(for="sufficientVeterinaryFacilities") ¿Cree que hay suficientes instalaciones veterinarias para el cuidado y tratamiento de los perros y gatos en su colonia?
+      input(type="checkbox" id="sufficientVeterinaryFacilities" name="sufficientVeterinaryFacilities")
+      br
+      label(for="petFamilyRelationship") ¿Cómo describiría la relación de las mascotas con sus familias en su colonia?
+      input(type="text" id="petFamilyRelationship" name="petFamilyRelationship")
+      br
+      label(for="strayPetsInColony") ¿Ha observado perros y gatos callejeros en su colonia?
+      input(type="checkbox" id="strayPetsInColony" name="strayPetsInColony")
+      br
+      label(for="strayPetHealth") ¿Cómo calificaría la salud general de los perros y gatos callejeros en su colonia?
+      input(type="text" id="strayPetHealth" name="strayPetHealth")
+      br
+      label(for="signsOfAbuseOrAbandonment") ¿Ha notado signos de abuso o abandono de perros y gatos en su colonia?
+      input(type="checkbox" id="signsOfAbuseOrAbandonment" name="signsOfAbuseOrAbandonment")
+      br
+      label(for="uncontrolledReproduction") ¿Ha observado reproducción descontrolada de perros y gatos en su colonia?
+      input(type="checkbox" id="uncontrolledReproduction" name="uncontrolledReproduction")
+      br
+      label(for="awarenessOfSpayNeuterCampaigns") ¿Sabe de campañas de esterilización para perros y gatos en su colonia?
+      input(type="checkbox" id="awarenessOfSpayNeuterCampaigns" name="awarenessOfSpayNeuterCampaigns")
+      br
+      label(for="willingnessToContribute") ¿Estaría dispuesto a contribuir voluntariamente, en especie, financieramente, y/o con tiempo a iniciativas locales de bienestar animal?
+      input(type="checkbox" id="willingnessToContribute" name="willingnessToContribute")
+      br
+      label(for="generalComments") Comentarios generales. Si está interesado en recibir más información, incluya su número de teléfono para contacto:
+      input(type="text" id="generalComments" name="generalComments")
+      br
+      button(type="submit") Enviar

@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+    defaults: { run: { working-directory: backend } }
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/huellas
+      JWT_SECRET: ci-only
+      CERTIFICATE_SECRET: ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run seed
+      - run: |
+          npm start &
+          for i in $(seq 30); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 1; done
+          npm test
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
